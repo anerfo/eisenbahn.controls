@@ -145,6 +145,7 @@ Public Class Automatikprogramme
 
     Private Bri_aktuell, Sat_aktuell, Col_aktuell, CT_aktuell, CT_M, Bri_soll, Bri_M, Sat_soll, Col_soll, CT_soll, Hue_Control, Hue_Control_aktuell, Hue_Control_M, Hue_Takt, Hue_Aenderung, Hue_Neue_Aenderung As Integer
 
+
     Private FilmFortschritt As Integer
     Private Fahrplan, Warte1A1, Warte1A2, Warte1SB, Warte1BA, Warte1TA, Warte1DI, Warte2A1, Warte2A2, Warte2SB, Warte2BA, Warte2TA, Warte2DI, Warte3A1, Warte3A2, Warte3SB, Warte3BA, Warte3TA, Warte3DI, Warte4A1, Warte4A2, Warte4SB, Warte4BA, Warte4TA, Warte4DI As Integer
 
@@ -495,6 +496,9 @@ Public Class Automatikprogramme
         If _Betriebsart3_0Var = 2 Then
             Button19.Text = "V2"
         End If
+        If _Betriebsart3_0Var = 3 Then
+            Button19.Text = "V3"
+        End If
         If _Betriebsart0_5Var = 1 Then
             Button38.Text = "V1"
         End If
@@ -520,91 +524,7 @@ Public Class Automatikprogramme
         _StopZug3 = 0
         _StopZug4 = 0
 
-        If _Betriebsart3_5Var = 0 Then
-            TextBox2.Text = "Zug1 im Bahnhof:  <---"
-            TextBox3.Text = "Zug2 im Bahnhof:  <---"
-            TextBox4.Text = "Zug3 im Bahnhof:  --->"
-            TextBox5.Text = "Zug4 im Bahnhof:  --->"
-            TextBox6.Text = "kein Zug im Schattenbahnhof"
-            TextBox7.Text = ""
-            LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
-            LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
-            LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
-            LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_4A))
-            If Betriebsart12 = 0 Then
-                TextBox2.Visible = 0
-                TextBox3.Visible = 0
-                PictureBox2.Visible = 0
-                PictureBox3.Visible = 0
-            End If
-            If Betriebsart12 = 1 Then
-                TextBox2.Visible = 1
-                TextBox3.Visible = 0
-                PictureBox2.Visible = 1
-                PictureBox3.Visible = 0
-            End If
-            If Betriebsart12 = 2 Then
-                TextBox2.Visible = 0
-                TextBox3.Visible = 1
-                PictureBox2.Visible = 0
-                PictureBox3.Visible = 1
-            End If
-            If Betriebsart12 = 3 Then
-                TextBox2.Visible = 1
-                TextBox3.Visible = 1
-                PictureBox2.Visible = 1
-                PictureBox3.Visible = 1
-            End If
-            If Betriebsart34 = 0 Then
-                TextBox4.Visible = 0
-                TextBox5.Visible = 0
-                PictureBox4.Visible = 0
-                PictureBox5.Visible = 0
-            End If
-            If Betriebsart34 = 3 Then
-                TextBox4.Visible = 1
-                TextBox5.Visible = 0
-                PictureBox4.Visible = 1
-                PictureBox5.Visible = 0
-            End If
-            If Betriebsart34 = 4 Then
-                TextBox4.Visible = 0
-                TextBox5.Visible = 1
-                PictureBox4.Visible = 0
-                PictureBox5.Visible = 1
-            End If
-            If Betriebsart34 = 5 Then
-                TextBox4.Visible = 1
-                TextBox5.Visible = 1
-                PictureBox4.Visible = 1
-                PictureBox5.Visible = 1
-            End If
-            'PictureBox2.Visible = 1
-            'PictureBox3.Visible = 1
-            'PictureBox4.Visible = 1
-            'PictureBox5.Visible = 1
-            'PictureBox6.Visible = 0
-            'PictureBox7.Visible = 0
-        Else
-            TextBox2.Text = "Zug1 im Bahnhof:  <---"
-            TextBox3.Text = "Zug2 im Bahnhof:  --->"
-            TextBox4.Text = "Zug3 im Schattenbahnhof:   <---"
-            TextBox5.Text = "Zug4 im Schattenbahnhof:   --->"
-            TextBox6.Text = "Zug5 im Bahnhof:  --->"
-            TextBox7.Text = "Zug6 im Bahnhof Titisee:   <---"
-            LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
-            LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
-            LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
-            LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_3B))
-            LoadImage(PictureBox6, GetEngineImagePath(_Loknummer_4A))
-            LoadImage(PictureBox7, GetEngineImagePath(_Loknummer_4B))
-            PictureBox2.Visible = 1
-            PictureBox3.Visible = 1
-            PictureBox4.Visible = 1
-            PictureBox5.Visible = 1
-            PictureBox6.Visible = 1
-            PictureBox7.Visible = 1
-        End If
+        PicturesVisible(0)
 
         ' *** Erster Integer=Display, zweiter Integer= Kamera
 
@@ -648,7 +568,6 @@ Public Class Automatikprogramme
             '_eb.weicheSchalten(34, Klassen.WeichenRichtung.rechts)
             '_eb.weicheSchalten(40, Klassen.WeichenRichtung.rechts)
         End If
-
 
         If _Bhf_Gleis1 = 0 Then
             Button31.Text = "kein Halt"
@@ -720,10 +639,10 @@ Public Class Automatikprogramme
             Button34.Text = "Wechsel > 3"
             Button34.BackColor = Drawing.Color.LightYellow
         ElseIf _Bhf_Gleis4 = 4 Then
-            Button34.Text = "Wechsel > 4"
+            Button34.Text = "Halt"
             Button34.BackColor = Drawing.Color.LightYellow
         ElseIf _Bhf_Gleis4 = 5 Then
-            Button34.Text = "Halt"
+            Button34.Text = "Wechsel  5"
             Button34.BackColor = Drawing.Color.LightYellow
         End If
 
@@ -928,19 +847,21 @@ Public Class Automatikprogramme
             Button81.Text = "Halt"
             Button81.BackColor = Drawing.Color.LightYellow
         ElseIf Diagonale_Gleis1 = 2 Then
-            Button81.Text = "Wechsel -> 2"
+            Button81.Text = "Wechsel > 2"
             Button81.BackColor = Drawing.Color.LightYellow
         End If
+
         If Diagonale_Gleis2 = 0 Then
             Button82.BackColor = Drawing.Color.LightGreen
             Button82.Text = "kein Halt"
         ElseIf Diagonale_Gleis2 = 1 Then
-            Button82.Text = "Wechsel -> 1"
+            Button82.Text = "Wechsel > 1"
             Button82.BackColor = Drawing.Color.LightYellow
         ElseIf Diagonale_Gleis2 = 2 Then
             Button82.Text = "Halt"
             Button82.BackColor = Drawing.Color.LightYellow
         End If
+
         If Diagonale_Gleis3 = 0 Then
             Button83.BackColor = Drawing.Color.LightGreen
             Button83.Text = "kein Halt"
@@ -948,6 +869,7 @@ Public Class Automatikprogramme
             Button83.Text = "Halt"
             Button83.BackColor = Drawing.Color.LightYellow
         End If
+
         If Diagonale_Gleis4 = 0 Then
             Button84.BackColor = Drawing.Color.LightGreen
             Button84.Text = "kein Halt"
@@ -955,6 +877,7 @@ Public Class Automatikprogramme
             Button84.Text = "Halt"
             Button84.BackColor = Drawing.Color.LightYellow
         End If
+
         If Talstrecke_Gleis1 = 0 Then
             Button91.BackColor = Drawing.Color.LightGreen
             Button91.Text = "kein Halt"
@@ -962,6 +885,7 @@ Public Class Automatikprogramme
             Button91.Text = "Halt"
             Button91.BackColor = Drawing.Color.LightYellow
         End If
+
         If Talstrecke_Gleis2 = 0 Then
             Button92.BackColor = Drawing.Color.LightGreen
             Button92.Text = "kein Halt"
@@ -969,6 +893,7 @@ Public Class Automatikprogramme
             Button92.Text = "Halt"
             Button92.BackColor = Drawing.Color.LightYellow
         End If
+
         If Talstrecke_Gleis3 = 0 Then
             Button93.BackColor = Drawing.Color.LightGreen
             Button93.Text = "kein Halt"
@@ -976,6 +901,7 @@ Public Class Automatikprogramme
             Button93.Text = "Halt"
             Button93.BackColor = Drawing.Color.LightYellow
         End If
+
         If Talstrecke_Gleis4 = 0 Then
             Button94.BackColor = Drawing.Color.LightGreen
             Button94.Text = "kein Halt"
@@ -1807,7 +1733,6 @@ Public Class Automatikprogramme
             Button43.Text = "Start"
             Button43.BackColor = Drawing.Color.White
             AutomatikParameter = 0
-            PictureBox1.Visible = False
             StopMusic()
             ComboBox1.Enabled = True
             Ort_Lok1 = 0
@@ -1816,6 +1741,7 @@ Public Class Automatikprogramme
             Ort_Lok4 = 0
             _Weichen_in_Startposition = False
             _Signale_in_Startposition = False
+            PicturesVisible(0)
             ButtonsVisible(999)
         End If
     End Sub
@@ -2502,6 +2428,21 @@ Public Class Automatikprogramme
                         AutomatikParameter = 320
                         _LokStufen.EinzelLokSenden(3, 3)
 
+                    ElseIf Ort_Lok3 = 302 Then              ' *** Zug 3 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart0_4Var1)
+                        If _Betriebsart0_3Var = 1 Then
+                            Button53.BackColor = Drawing.Color.LightYellow
+                            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                            AutomatikParameter = 307
+                            _LokStufen.EinzelLokSenden(3, 3)
+                            _Betriebsparameter.RundenErhoehen(NumericUpDown10.Value)
+                            'Zug3(anfahren)
+                            If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                                _Webcams.SetWebcam(0, _Hinterzarten)
+                                SetText(Button13, "Hinterzarten")
+                                _aktuelleKamera = _Hinterzarten
+                            End If
+                        End If
+
                     ElseIf Ort_Lok3 = 315 Then
                         ' ***
                         ' *** Zug 3 steht im Bahnhof <--
@@ -2712,10 +2653,31 @@ Public Class Automatikprogramme
                 Zug4(anfahren)
                 Button34.BackColor = Drawing.Color.LightYellow
             Else
-                If Ort_Lok4 = 0 Then                        ' Zug 4 steht im Bahnhof (Erstfahrt nach Start)
+                If _Betriebsart3_5Var = 0 Then
+                    If Ort_Lok4 = 0 Then                        ' Zug 4 steht im Bahnhof (Erstfahrt nach Start)
+                        If Ort_Lok4 = 0 Then                        ' Zug 4 steht im Bahnhof (Erstfahrt nach Start)
+                            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                            If Weiche27schalten = True Then
+                                If _Route_Gleis4 = 0 Then
+                                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                                ElseIf _Route_Gleis4 = 1 Then
+                                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                                ElseIf _Route_Gleis4 = 2 Then
+                                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                                End If
+                            End If
+                            Zug4(anfahren)
+                            AutomatikParameter = 400
+                            If _Bhf_Gleis4 = 0 Then
+                                Button34.BackColor = Drawing.Color.LightGreen
+                            Else
+                                Button34.BackColor = Drawing.Color.LightYellow
+                            End If
+                        End If
 
-                    If _Betriebsart3_5Var = 0 Then
-                        _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                    ElseIf Ort_Lok4 = 400 Then                      ' Zug 4 steht im Bahnhof -->
+                        Button34.BackColor = Drawing.Color.LightYellow
+                        ' *** Weiche 27
                         If Weiche27schalten = True Then
                             If _Route_Gleis4 = 0 Then
                                 _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
@@ -2725,14 +2687,183 @@ Public Class Automatikprogramme
                                 _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
                             End If
                         End If
+                        ' *** Signal 9
+                        Signal9schalten = True
+                        If _Route_Gleis4 = 0 Then
+                            Signal9schalten = True
+                        ElseIf _Route_Gleis4 = 1 Then
+                            Signal9schalten = False
+                        ElseIf _Route_Gleis4 = 2 Then
+                            Signal9schalten = False
+                        End If
+                        If Signal9schalten = True Then
+                            If _SBhf_Gleis4 > 0 Then
+                                _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                            Else
+                                _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                            End If
+                        End If
+                        If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                            _Webcams.SetWebcam(0, _Hinterzarten)
+                            SetText(Button13, "Hinterzarten")
+                            _aktuelleKamera = _Hinterzarten
+                        End If
                         Zug4(anfahren)
                         AutomatikParameter = 400
-                        If _Bhf_Gleis4 = 0 Then
-                            Button34.BackColor = Drawing.Color.LightGreen
-                        Else
-                            Button34.BackColor = Drawing.Color.LightYellow
+                    ElseIf Ort_Lok4 = 402 Then    'Zug 4 steht im Schattenbahnhof vor Signal 11 (Betriebsart 0-4 Variante 2)
+
+                        Button54.BackColor = Drawing.Color.LightYellow
+                        AutomatikParameter = 420
+                        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        _LokStufen.EinzelLokSenden(4, 3)
+
+                    ElseIf Ort_Lok4 = 420 Or Ort_Lok4 = 401 Then    'Zug 4 steht im Schattenbahnhof
+                        Button54.BackColor = Drawing.Color.LightYellow
+                        If Weiche20schalten = True Then
+                            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
                         End If
-                    Else                                ' *** Zug 5 steht im Bahnhof (Betriebsart 3-5 Var1)
+                        If _Betriebsart0_4Var = 0 Then
+                            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        Else
+                            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        End If
+                        If _Betriebsart0_5Var = 0 Then
+                            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        Else
+                            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        End If
+                        AutomatikParameter = 420
+                        _LokStufen.EinzelLokSenden(4, 3)
+
+                    ElseIf Ort_Lok4 = 402 Then              ' *** Zug 4 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart0_4Var1)
+                        If _Betriebsart0_4Var = 1 Then
+                            Button54.BackColor = Drawing.Color.LightYellow
+                            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                            AutomatikParameter = 407
+                            _LokStufen.EinzelLokSenden(4, 3)
+                            _Betriebsparameter.RundenErhoehen(NumericUpDown11.Value)
+                            'Zug4(anfahren)
+                            If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                                _Webcams.SetWebcam(0, _Hinterzarten)
+                                SetText(Button13, "Hinterzarten")
+                                _aktuelleKamera = _Hinterzarten
+                            End If
+                        End If
+
+                    ElseIf Ort_Lok4 = 415 Then                      'Zug 4 steht im Bahnhof <--
+                        Button74.BackColor = Drawing.Color.LightYellow
+                        If Weiche17schalten = True Then
+                            _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+                        End If
+                        If Weiche27schalten = True Then
+                            _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                        End If
+                        If _SBhf_Gleis4 = 0 Then
+                            If _Betriebsart0_4Var = 0 Then
+                                _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                            Else
+                                _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                            End If
+                        Else
+                            If _Betriebsart0_4Var = 0 Then
+                                _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                            Else
+                                _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
+                            End If
+                        End If
+                        If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
+                            _Webcams.SetWebcam(0, _Wiehre)
+                            SetText(Button13, "Wiehre")
+                            _aktuelleKamera = _Wiehre
+                        End If
+                        Zug4(anfahren)
+                        AutomatikParameter = 405
+
+                    ElseIf Ort_Lok4 = 412 Then                      ' Zug 4 steht auf dem Berg
+                        Button64.BackColor = Drawing.Color.LightYellow
+                        Stufe3 = _LokStufen.Holen(NumericUpDown11.Value, 3)
+                        Stufe4 = _LokStufen.Holen(NumericUpDown11.Value, 4)
+                        If Stufe4 < Stufe3 Then
+                            _LokStufen.EinzelLokSenden(4, 4)
+                        Else
+                            _LokStufen.EinzelLokSenden(4, 3)
+                        End If
+                        AutomatikParameter = 415
+                        A_StopB = 0
+
+                    ElseIf Ort_Lok4 = 410 Then
+                        ' ***
+                        ' *** Zug 4 steht vor Signal 10 (Diagonale)
+                        ' ***
+                        Button84.BackColor = Drawing.Color.LightYellow
+                        If Weiche14schalten = True Then
+                            _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+                        End If
+                        If Weiche20schalten = True Then
+                            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                        End If
+                        _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
+                        AutomatikParameter = 420
+
+                    ElseIf Ort_Lok4 = 413 Then
+                        ' ***
+                        ' *** Zug 4 steht vor Signal 12 (Talfahrt)
+                        ' ***
+                        Button94.BackColor = Drawing.Color.LightYellow
+                        If _Route_Gleis4 = 0 Then
+                            AutomatikParameter = 417
+                        ElseIf _Route_Gleis4 = 1 Then
+                            If Diagonale_Gleis4 = 1 Then
+                                _eb.weicheSchalten(10, Klassen.WeichenRichtung.rechts)
+                            End If
+                            AutomatikParameter = 410
+                        ElseIf _Route_Gleis4 = 2 Then
+                            AutomatikParameter = 417
+                        End If
+                        If Weiche23schalten = True Then
+                            _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
+                        End If
+                        If Weiche26schalten = True Then
+                            If _Route_Gleis4 = 0 Then
+                                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                            ElseIf _Route_Gleis4 = 1 Then
+                                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                            ElseIf _Route_Gleis4 = 2 Then
+                                _eb.weicheSchalten(26, Klassen.WeichenRichtung.links)
+                            End If
+                        End If
+                        If Weiche22schalten = True Then
+                            _eb.weicheSchalten(22, Klassen.WeichenRichtung.links)
+                        End If
+                        _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
+                        _LokStufen.EinzelLokSenden(4, 3)
+                    End If
+
+
+
+                Else                                            ' *** Betriebsart 3-5 Variante 1
+                    If Ort_Lok4 = 400 Then                      ' Zug 4 steht im Bahnhof -->
+                        Button34.BackColor = Drawing.Color.LightYellow
+                        If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                            _Webcams.SetWebcam(0, _Hinterzarten)
+                            SetText(Button13, "Hinterzarten")
+                            _aktuelleKamera = _Hinterzarten
+                        End If
+                        Zug4(anfahren)
+                        AutomatikParameter = 400
+                    End If
+                    If Ort_Lok4 = 415 Then                          'Zug 4 steht im Bahnhof <--
+                        Button74.BackColor = Drawing.Color.LightYellow
+                        If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
+                            _Webcams.SetWebcam(0, _Wiehre)
+                            SetText(Button13, "Wiehre")
+                            _aktuelleKamera = _Wiehre
+                        End If
+                        Zug4(anfahren)
+                        AutomatikParameter = 405
+                    End If
+                    If Ort_Lok4 = 402 Then                           ' *** Zug 4 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart 3-5 Var1)
+
                         Button34.BackColor = Drawing.Color.LightYellow
                         If _Zugwechsel = 15 Then
                             _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
@@ -2761,148 +2892,405 @@ Public Class Automatikprogramme
                             SetText(Button13, "Hinterzarten")
                             _aktuelleKamera = _Hinterzarten
                         End If
-                    End If
+                        'End If
 
-                ElseIf Ort_Lok4 = 400 Then                      ' Zug 4 steht im Bahnhof -->
-                    Button34.BackColor = Drawing.Color.LightYellow
-                    ' *** Weiche 27
-                    If Weiche27schalten = True Then
-                        If _Route_Gleis4 = 0 Then
-                            _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
-                        ElseIf _Route_Gleis4 = 1 Then
-                            _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
-                        ElseIf _Route_Gleis4 = 2 Then
-                            _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
-                        End If
-                    End If
-                    ' *** Signal 9
-                    Signal9schalten = True
-                    If _Route_Gleis4 = 0 Then
-                        Signal9schalten = True
-                    ElseIf _Route_Gleis4 = 1 Then
-                        Signal9schalten = False
-                    ElseIf _Route_Gleis4 = 2 Then
-                        Signal9schalten = False
-                    End If
-                    If Signal9schalten = True Then
-                        If _SBhf_Gleis4 > 0 Then
-                            _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
-                        Else
-                            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
-                        End If
-                    End If
-                    If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
-                        _Webcams.SetWebcam(0, _Hinterzarten)
-                        SetText(Button13, "Hinterzarten")
-                        _aktuelleKamera = _Hinterzarten
-                    End If
-                    Zug4(anfahren)
-                    AutomatikParameter = 400
-                ElseIf Ort_Lok4 = 402 Then    'Zug 4 steht im Schattenbahnhof vor Signal 11 (Betriebsart 0-4 Variante 2)
+                        'ElseIf Ort_Lok4 = 400 Then                      ' Zug 4 steht im Bahnhof -->
+                        '    Button34.BackColor = Drawing.Color.LightYellow
+                        '    ' *** Weiche 27
+                        '    If Weiche27schalten = True Then
+                        '        If _Route_Gleis4 = 0 Then
+                        '            _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                        '        ElseIf _Route_Gleis4 = 1 Then
+                        '            _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                        '        ElseIf _Route_Gleis4 = 2 Then
+                        '            _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                        '        End If
+                        '    End If
+                        '    ' *** Signal 9
+                        '    Signal9schalten = True
+                        '    If _Route_Gleis4 = 0 Then
+                        '        Signal9schalten = True
+                        '    ElseIf _Route_Gleis4 = 1 Then
+                        '        Signal9schalten = False
+                        '    ElseIf _Route_Gleis4 = 2 Then
+                        '        Signal9schalten = False
+                        '    End If
+                        '    If Signal9schalten = True Then
+                        '        If _SBhf_Gleis4 > 0 Then
+                        '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                        '        Else
+                        '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        '        End If
+                        '    End If
+                        '    If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                        '        _Webcams.SetWebcam(0, _Hinterzarten)
+                        '        SetText(Button13, "Hinterzarten")
+                        '        _aktuelleKamera = _Hinterzarten
+                        '    End If
+                        '    Zug4(anfahren)
+                        '    AutomatikParameter = 400
+                        'ElseIf Ort_Lok4 = 402 Then    'Zug 4 steht im Schattenbahnhof vor Signal 11 (Betriebsart 0-4 Variante 2)
 
-                    Button54.BackColor = Drawing.Color.LightYellow
-                    AutomatikParameter = 420
-                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
-                    _LokStufen.EinzelLokSenden(4, 3)
+                        '    Button54.BackColor = Drawing.Color.LightYellow
+                        '    AutomatikParameter = 420
+                        '    _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        '    _LokStufen.EinzelLokSenden(4, 3)
 
-                ElseIf Ort_Lok4 = 420 Or Ort_Lok4 = 401 Then    'Zug 4 steht im Schattenbahnhof
-                    Button54.BackColor = Drawing.Color.LightYellow
-                    If Weiche20schalten = True Then
-                        _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
-                    End If
-                    If _Betriebsart0_4Var = 0 Then
-                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
-                    Else
-                        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
-                    End If
-                    If _Betriebsart0_5Var = 0 Then
-                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
-                    Else
-                        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
-                    End If
-                    AutomatikParameter = 420
-                    _LokStufen.EinzelLokSenden(4, 3)
-                ElseIf Ort_Lok4 = 415 Then                      'Zug 4 steht im Bahnhof <--
-                    Button74.BackColor = Drawing.Color.LightYellow
-                    If Weiche17schalten = True Then
-                        _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
-                    End If
-                    If Weiche27schalten = True Then
-                        _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
-                    End If
-                    If _SBhf_Gleis4 = 0 Then
-                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
-                    Else
-                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
-                    End If
-                    If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
-                        _Webcams.SetWebcam(0, _Wiehre)
-                        SetText(Button13, "Wiehre")
-                        _aktuelleKamera = _Wiehre
-                    End If
-                    Zug4(anfahren)
-                    AutomatikParameter = 405
+                        'ElseIf Ort_Lok4 = 420 Or Ort_Lok4 = 401 Then    'Zug 4 steht im Schattenbahnhof
+                        '    Button54.BackColor = Drawing.Color.LightYellow
+                        '    If Weiche20schalten = True Then
+                        '        _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    If _Betriebsart0_4Var = 0 Then
+                        '        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        '    Else
+                        '        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        '    End If
+                        '    If _Betriebsart0_5Var = 0 Then
+                        '        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        '    Else
+                        '        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        '    End If
+                        '    AutomatikParameter = 420
+                        '    _LokStufen.EinzelLokSenden(4, 3)
 
-                ElseIf Ort_Lok4 = 412 Then                      ' Zug 4 steht auf dem Berg
-                    Button64.BackColor = Drawing.Color.LightYellow
-                    Stufe3 = _LokStufen.Holen(NumericUpDown11.Value, 3)
-                    Stufe4 = _LokStufen.Holen(NumericUpDown11.Value, 4)
-                    If Stufe4 < Stufe3 Then
-                        _LokStufen.EinzelLokSenden(4, 4)
-                    Else
-                        _LokStufen.EinzelLokSenden(4, 3)
-                    End If
-                    AutomatikParameter = 415
-                    A_StopB = 0
+                        'ElseIf Ort_Lok4 = 402 Then              ' *** Zug 4 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart0_3Var1)
+                        '    If _Betriebsart0_4Var = 1 Then
+                        '        Button54.BackColor = Drawing.Color.LightYellow
+                        '        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                        '        AutomatikParameter = 407
+                        '        _LokStufen.EinzelLokSenden(4, 3)
+                        '        _Betriebsparameter.RundenErhoehen(NumericUpDown11.Value)
+                        '        'Zug4(anfahren)
+                        '        If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                        '            _Webcams.SetWebcam(0, _Hinterzarten)
+                        '            SetText(Button13, "Hinterzarten")
+                        '            _aktuelleKamera = _Hinterzarten
+                        '        End If
+                        'End If
 
-                ElseIf Ort_Lok4 = 410 Then
-                    ' ***
-                    ' *** Zug 4 steht vor Signal 10 (Diagonale)
-                    ' ***
-                    Button84.BackColor = Drawing.Color.LightYellow
-                    If Weiche14schalten = True Then
-                        _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
-                    End If
-                    If Weiche20schalten = True Then
-                        _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
-                    End If
-                    _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
-                    AutomatikParameter = 320
+                        'ElseIf Ort_Lok4 = 415 Then                      'Zug 4 steht im Bahnhof <--
+                        '    Button74.BackColor = Drawing.Color.LightYellow
+                        '    If Weiche17schalten = True Then
+                        '        _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    If Weiche27schalten = True Then
+                        '        _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                        '    End If
+                        '    If _SBhf_Gleis4 = 0 Then
+                        '        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                        '    Else
+                        '        _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
+                        '        _Webcams.SetWebcam(0, _Wiehre)
+                        '        SetText(Button13, "Wiehre")
+                        '        _aktuelleKamera = _Wiehre
+                        '    End If
+                        '    Zug4(anfahren)
+                        '    AutomatikParameter = 405
 
-                ElseIf Ort_Lok4 = 413 Then
-                    ' ***
-                    ' *** Zug 4 steht vor Signal 12 (Talfahrt)
-                    ' ***
-                    Button94.BackColor = Drawing.Color.LightYellow
-                    If _Route_Gleis4 = 0 Then
-                        AutomatikParameter = 417
-                    ElseIf _Route_Gleis4 = 1 Then
-                        If Diagonale_Gleis4 = 1 Then
-                            _eb.weicheSchalten(10, Klassen.WeichenRichtung.rechts)
-                        End If
-                        AutomatikParameter = 410
-                    ElseIf _Route_Gleis4 = 2 Then
-                        AutomatikParameter = 417
+                        'ElseIf Ort_Lok4 = 412 Then                      ' Zug 4 steht auf dem Berg
+                        '    Button64.BackColor = Drawing.Color.LightYellow
+                        '    Stufe3 = _LokStufen.Holen(NumericUpDown11.Value, 3)
+                        '    Stufe4 = _LokStufen.Holen(NumericUpDown11.Value, 4)
+                        '    If Stufe4 < Stufe3 Then
+                        '        _LokStufen.EinzelLokSenden(4, 4)
+                        '    Else
+                        '        _LokStufen.EinzelLokSenden(4, 3)
+                        '    End If
+                        '    AutomatikParameter = 415
+                        '    A_StopB = 0
+
+                        'ElseIf Ort_Lok4 = 410 Then
+                        '    ' ***
+                        '    ' *** Zug 4 steht vor Signal 10 (Diagonale)
+                        '    ' ***
+                        '    Button84.BackColor = Drawing.Color.LightYellow
+                        '    If Weiche14schalten = True Then
+                        '        _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    If Weiche20schalten = True Then
+                        '        _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
+                        '    AutomatikParameter = 320
+
+                        'ElseIf Ort_Lok4 = 413 Then
+                        '    ' ***
+                        '    ' *** Zug 4 steht vor Signal 12 (Talfahrt)
+                        '    ' ***
+                        '    Button94.BackColor = Drawing.Color.LightYellow
+                        'If _Route_Gleis4 = 0 Then
+                        '    AutomatikParameter = 417
+                        'ElseIf _Route_Gleis4 = 1 Then
+                        '    If Diagonale_Gleis4 = 1 Then
+                        '        _eb.weicheSchalten(10, Klassen.WeichenRichtung.rechts)
+                        '    End If
+                        '    AutomatikParameter = 410
+                        'ElseIf _Route_Gleis4 = 2 Then
+                        '    AutomatikParameter = 417
+                        'End If
+                        '    If Weiche23schalten = True Then
+                        '    _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
+                        'End If
+                        '    If Weiche26schalten = True Then
+                        '    If _Route_Gleis4 = 0 Then
+                        '        _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                        '    ElseIf _Route_Gleis4 = 1 Then
+                        '        _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                        '    ElseIf _Route_Gleis4 = 2 Then
+                        '        _eb.weicheSchalten(26, Klassen.WeichenRichtung.links)
+                        '    End If
+                        'End If
+                        '    If Weiche22schalten = True Then
+                        '    _eb.weicheSchalten(22, Klassen.WeichenRichtung.links)
+                        'End If
+                        '    _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
+                        '_LokStufen.EinzelLokSenden(4, 3)
                     End If
-                    If Weiche23schalten = True Then
-                        _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
-                    End If
-                    If Weiche26schalten = True Then
-                        If _Route_Gleis4 = 0 Then
-                            _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
-                        ElseIf _Route_Gleis4 = 1 Then
-                            _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
-                        ElseIf _Route_Gleis4 = 2 Then
-                            _eb.weicheSchalten(26, Klassen.WeichenRichtung.links)
-                        End If
-                    End If
-                    If Weiche22schalten = True Then
-                        _eb.weicheSchalten(22, Klassen.WeichenRichtung.links)
-                    End If
-                    _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
-                    _LokStufen.EinzelLokSenden(4, 3)
                 End If
+
+
+
+
+
+
+                'If Ort_Lok4 = 0 Then                        ' Zug 4 steht im Bahnhof (Erstfahrt nach Start)
+
+                '        If _Betriebsart3_5Var = 0 Then
+                '            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '            If Weiche27schalten = True Then
+                '                If _Route_Gleis4 = 0 Then
+                '                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                '                ElseIf _Route_Gleis4 = 1 Then
+                '                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '                ElseIf _Route_Gleis4 = 2 Then
+                '                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '                End If
+                '            End If
+                '            Zug4(anfahren)
+                '            AutomatikParameter = 400
+                '            If _Bhf_Gleis4 = 0 Then
+                '                Button34.BackColor = Drawing.Color.LightGreen
+                '            Else
+                '                Button34.BackColor = Drawing.Color.LightYellow
+                '            End If
+                '        Else                                ' *** Zug 5 steht im Bahnhof (Betriebsart 3-5 Var1)
+                '            Button34.BackColor = Drawing.Color.LightYellow
+                '            If _Zugwechsel = 15 Then
+                '                _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '            If _Zugwechsel = 25 Then
+                '                _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '                '_eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '            If _Zugwechsel = 35 Then
+                '                _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                '                '_eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '            If _Zugwechsel = 45 Then
+                '                _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '            Zug4(anfahren)
+                '            AutomatikParameter = 400
+                '            If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                '                _Webcams.SetWebcam(0, _Hinterzarten)
+                '                SetText(Button13, "Hinterzarten")
+                '                _aktuelleKamera = _Hinterzarten
+                '            End If
+                '        End If
+
+                '    ElseIf Ort_Lok4 = 400 Then                      ' Zug 4 steht im Bahnhof -->
+                '        Button34.BackColor = Drawing.Color.LightYellow
+                '        ' *** Weiche 27
+                '        If Weiche27schalten = True Then
+                '            If _Route_Gleis4 = 0 Then
+                '                _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                '            ElseIf _Route_Gleis4 = 1 Then
+                '                _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '            ElseIf _Route_Gleis4 = 2 Then
+                '                _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '        End If
+                '        ' *** Signal 9
+                '        Signal9schalten = True
+                '        If _Route_Gleis4 = 0 Then
+                '            Signal9schalten = True
+                '        ElseIf _Route_Gleis4 = 1 Then
+                '            Signal9schalten = False
+                '        ElseIf _Route_Gleis4 = 2 Then
+                '            Signal9schalten = False
+                '        End If
+                '        If Signal9schalten = True Then
+                '            If _SBhf_Gleis4 > 0 Then
+                '                _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                '            Else
+                '                _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                '            End If
+                '        End If
+                '        If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                '            _Webcams.SetWebcam(0, _Hinterzarten)
+                '            SetText(Button13, "Hinterzarten")
+                '            _aktuelleKamera = _Hinterzarten
+                '        End If
+                '        Zug4(anfahren)
+                '        AutomatikParameter = 400
+                '    ElseIf Ort_Lok4 = 402 Then    'Zug 4 steht im Schattenbahnhof vor Signal 11 (Betriebsart 0-4 Variante 2)
+
+                '        Button54.BackColor = Drawing.Color.LightYellow
+                '        AutomatikParameter = 420
+                '        _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                '        _LokStufen.EinzelLokSenden(4, 3)
+
+                '    ElseIf Ort_Lok4 = 420 Or Ort_Lok4 = 401 Then    'Zug 4 steht im Schattenbahnhof
+                '        Button54.BackColor = Drawing.Color.LightYellow
+                '        If Weiche20schalten = True Then
+                '            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        If _Betriebsart0_4Var = 0 Then
+                '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                '        Else
+                '            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                '        End If
+                '        If _Betriebsart0_5Var = 0 Then
+                '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                '        Else
+                '            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                '        End If
+                '        AutomatikParameter = 420
+                '        _LokStufen.EinzelLokSenden(4, 3)
+
+                '    ElseIf Ort_Lok4 = 402 Then              ' *** Zug 4 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart0_3Var1)
+                '        If _Betriebsart0_4Var = 1 Then
+                '            Button54.BackColor = Drawing.Color.LightYellow
+                '            _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                '            AutomatikParameter = 407
+                '            _LokStufen.EinzelLokSenden(4, 3)
+                '            _Betriebsparameter.RundenErhoehen(NumericUpDown11.Value)
+                '            'Zug4(anfahren)
+                '            If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+                '                _Webcams.SetWebcam(0, _Hinterzarten)
+                '                SetText(Button13, "Hinterzarten")
+                '                _aktuelleKamera = _Hinterzarten
+                '            End If
+                '        End If
+
+                '    ElseIf Ort_Lok4 = 415 Then                      'Zug 4 steht im Bahnhof <--
+                '        Button74.BackColor = Drawing.Color.LightYellow
+                '        If Weiche17schalten = True Then
+                '            _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        If Weiche27schalten = True Then
+                '            _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+                '        End If
+                '        If _SBhf_Gleis4 = 0 Then
+                '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                '        Else
+                '            _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
+                '            _Webcams.SetWebcam(0, _Wiehre)
+                '            SetText(Button13, "Wiehre")
+                '            _aktuelleKamera = _Wiehre
+                '        End If
+                '        Zug4(anfahren)
+                '        AutomatikParameter = 405
+
+                '    ElseIf Ort_Lok4 = 412 Then                      ' Zug 4 steht auf dem Berg
+                '        Button64.BackColor = Drawing.Color.LightYellow
+                '        Stufe3 = _LokStufen.Holen(NumericUpDown11.Value, 3)
+                '        Stufe4 = _LokStufen.Holen(NumericUpDown11.Value, 4)
+                '        If Stufe4 < Stufe3 Then
+                '            _LokStufen.EinzelLokSenden(4, 4)
+                '        Else
+                '            _LokStufen.EinzelLokSenden(4, 3)
+                '        End If
+                '        AutomatikParameter = 415
+                '        A_StopB = 0
+
+                '    ElseIf Ort_Lok4 = 410 Then
+                '        ' ***
+                '        ' *** Zug 4 steht vor Signal 10 (Diagonale)
+                '        ' ***
+                '        Button84.BackColor = Drawing.Color.LightYellow
+                '        If Weiche14schalten = True Then
+                '            _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        If Weiche20schalten = True Then
+                '            _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
+                '        AutomatikParameter = 320
+
+                '    ElseIf Ort_Lok4 = 413 Then
+                '        ' ***
+                '        ' *** Zug 4 steht vor Signal 12 (Talfahrt)
+                '        ' ***
+                '        Button94.BackColor = Drawing.Color.LightYellow
+                '        If _Route_Gleis4 = 0 Then
+                '            AutomatikParameter = 417
+                '        ElseIf _Route_Gleis4 = 1 Then
+                '            If Diagonale_Gleis4 = 1 Then
+                '                _eb.weicheSchalten(10, Klassen.WeichenRichtung.rechts)
+                '            End If
+                '            AutomatikParameter = 410
+                '        ElseIf _Route_Gleis4 = 2 Then
+                '            AutomatikParameter = 417
+                '        End If
+                '        If Weiche23schalten = True Then
+                '            _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
+                '        End If
+                '        If Weiche26schalten = True Then
+                '            If _Route_Gleis4 = 0 Then
+                '                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                '            ElseIf _Route_Gleis4 = 1 Then
+                '                _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+                '            ElseIf _Route_Gleis4 = 2 Then
+                '                _eb.weicheSchalten(26, Klassen.WeichenRichtung.links)
+                '            End If
+                '        End If
+                '        If Weiche22schalten = True Then
+                '            _eb.weicheSchalten(22, Klassen.WeichenRichtung.links)
+                '        End If
+                '        _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
+                '        _LokStufen.EinzelLokSenden(4, 3)
+                '    End If
             End If
+            'Button34.BackColor = Drawing.Color.LightYellow
+            'If _Zugwechsel = 15 Then
+            '    _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(23, Klassen.WeichenRichtung.rechts)
+            'End If
+            'If _Zugwechsel = 25 Then
+            '    _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+            '    '_eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+            'End If
+            'If _Zugwechsel = 35 Then
+            '    _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+            '    '_eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+            'End If
+            'If _Zugwechsel = 45 Then
+            '    _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(20, Klassen.WeichenRichtung.rechts)
+            '    _eb.weicheSchalten(26, Klassen.WeichenRichtung.rechts)
+            'End If
+            'Zug4(anfahren)
+            'AutomatikParameter = 400
+            'If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
+            '    _Webcams.SetWebcam(0, _Hinterzarten)
+            '    SetText(Button13, "Hinterzarten")
+            '    _aktuelleKamera = _Hinterzarten
+            'End If
         Else
             Zyklusende()
         End If
@@ -3503,35 +3891,35 @@ Public Class Automatikprogramme
             T_160 = T_160
             V_180 = V_180
         ElseIf Stufe2 = 2 Then
-            T_100 = T_100 + 200
-            T_130 = T_130 + 200
-            T_160 = T_160 + 200
+            T_100 = T_100 + 150
+            T_130 = T_130 + 150
+            T_160 = T_160 + 150
             V_180 = V_180 + 200
         ElseIf Stufe2 = 3 Then
-            T_100 = T_100 + 400
-            T_130 = T_130 + 400
-            T_160 = T_160 + 400
-            V_180 = V_180 + 400
+            T_100 = T_100 + 300
+            T_130 = T_130 + 300
+            T_160 = T_160 + 300
+            V_180 = V_180 + 300
         ElseIf Stufe2 = 4 Then
-            T_100 = T_100 + 500
-            T_130 = T_130 + 500
-            T_160 = T_160 + 500
-            V_180 = V_180 + 500
+            T_100 = T_100 + 450
+            T_130 = T_130 + 450
+            T_160 = T_160 + 450
+            V_180 = V_180 + 450
         ElseIf Stufe2 = 5 Then
             T_100 = T_100 + 600
             T_130 = T_130 + 600
             T_160 = T_160 + 600
             V_180 = V_180 + 600
         ElseIf Stufe2 = 6 Then
-            T_100 = T_100 + 800
-            T_130 = T_130 + 800
-            T_160 = T_160 + 800
-            V_180 = V_180 + 800
+            T_100 = T_100 + 750
+            T_130 = T_130 + 750
+            T_160 = T_160 + 750
+            V_180 = V_180 + 750
         Else
-            T_100 = T_100 + 500
-            T_130 = T_130 + 500
-            T_160 = T_160 + 500
-            V_180 = V_180 + 500
+            T_100 = T_100 + 900
+            T_130 = T_130 + 900
+            T_160 = T_160 + 900
+            V_180 = V_180 + 900
         End If
 
         Stufe2 = Stufe1
@@ -3828,34 +4216,34 @@ Public Class Automatikprogramme
             T_160 = T_160
             V_180 = V_180
         ElseIf Stufe2 = 2 Then
-            T_100 = T_100 + 100
-            T_130 = T_130 + 100
-            T_160 = T_160 + 100
-            V_180 = V_180 + 100
+            T_100 = T_100 + 150
+            T_130 = T_130 + 150
+            T_160 = T_160 + 150
+            V_180 = V_180 + 150
         ElseIf Stufe2 = 3 Then
-            T_100 = T_100 + 200
-            T_130 = T_130 + 200
-            T_160 = T_160 + 200
-            V_180 = V_180 + 300
-        ElseIf Stufe2 = 4 Then
             T_100 = T_100 + 300
             T_130 = T_130 + 300
             T_160 = T_160 + 300
+            V_180 = V_180 + 300
+        ElseIf Stufe2 = 4 Then
+            T_100 = T_100 + 450
+            T_130 = T_130 + 450
+            T_160 = T_160 + 450
             V_180 = V_180 + 1000
         ElseIf Stufe2 = 5 Then
-            T_100 = T_100 + 400
-            T_130 = T_130 + 400
-            T_160 = T_160 + 400
-            V_180 = V_180 + 2000
-        ElseIf Stufe2 = 6 Then
-            T_100 = T_100 + 500
-            T_130 = T_130 + 500
-            T_160 = T_160 + 500
-            V_180 = V_180 + 3000
-        Else
             T_100 = T_100 + 600
             T_130 = T_130 + 600
             T_160 = T_160 + 600
+            V_180 = V_180 + 2000
+        ElseIf Stufe2 = 6 Then
+            T_100 = T_100 + 750
+            T_130 = T_130 + 750
+            T_160 = T_160 + 750
+            V_180 = V_180 + 3000
+        Else
+            T_100 = T_100 + 900
+            T_130 = T_130 + 900
+            T_160 = T_160 + 900
             V_180 = V_180 + 4000
         End If
 
@@ -4493,34 +4881,34 @@ Public Class Automatikprogramme
             T_160 = T_160
             V_180 = V_180
         ElseIf Stufe2 = 2 Then
+            T_100 = T_100 + 150
+            T_130 = T_130 + 150
+            T_160 = T_160 + 150
+            V_180 = V_180 + 500
+        ElseIf Stufe2 = 3 Then
             T_100 = T_100 + 300
             T_130 = T_130 + 300
             T_160 = T_160 + 300
-            V_180 = V_180 + 500
-        ElseIf Stufe2 = 3 Then
-            T_100 = T_100 + 500
-            T_130 = T_130 + 500
-            T_160 = T_160 + 500
             V_180 = V_180 + 1000
         ElseIf Stufe2 = 4 Then
-            T_100 = T_100 + 700
-            T_130 = T_130 + 700
-            T_160 = T_160 + 700
+            T_100 = T_100 + 450
+            T_130 = T_130 + 450
+            T_160 = T_160 + 450
             V_180 = V_180 + 1500
         ElseIf Stufe2 = 5 Then
+            T_100 = T_100 + 600
+            T_130 = T_130 + 600
+            T_160 = T_160 + 600
+            V_180 = V_180 + 2000
+        ElseIf Stufe2 = 6 Then
+            T_100 = T_100 + 750
+            T_130 = T_130 + 750
+            T_160 = T_160 + 750
+            V_180 = V_180 + 2500
+        Else
             T_100 = T_100 + 900
             T_130 = T_130 + 900
             T_160 = T_160 + 900
-            V_180 = V_180 + 2000
-        ElseIf Stufe2 = 6 Then
-            T_100 = T_100 + 1200
-            T_130 = T_130 + 1200
-            T_160 = T_160 + 1200
-            V_180 = V_180 + 2500
-        Else
-            T_100 = T_100 + 1200
-            T_130 = T_130 + 1200
-            T_160 = T_160 + 1200
             V_180 = V_180 + 2500
         End If
 
@@ -16216,7 +16604,7 @@ Public Class Automatikprogramme
         '*** Fahrprogramm für Diesel-Lok F7
         '*** Datum: 23.02.2020
 
-        SetText(TextBox1, "Diesel-Lok F7                                                           IBS: 15.05.2021 - V3 : 7")
+        SetText(TextBox1, "Diesel-Lok F7                                                           IBS: 27.03.2026 - V3 : 7")
         LoadImage(PictureBox1, "H:\\EB_Media\\LokFotos\\Baureihe_F7_01.jpg")
         GeschwindikeitenSetzen(48)
 
@@ -16337,56 +16725,55 @@ Public Class Automatikprogramme
 
         If _Prog48 = 0 Then
             Prog_Lok48.Interval = 2000
+        ElseIf _Prog48 = 1 Then
+            _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, 0)
+        ElseIf _Prog48 = 2 Then
             If _Fahrzeugbeleuchtung2 > 0 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Hauptfunktion, 1) ' Licht ein
             End If
-        ElseIf _Prog48 = 1 Then
+        ElseIf _Prog48 = 3 Then
             If _Motor > 0 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
             End If
-        ElseIf _Prog48 = 2 Then
-            _Betriebsparameter.RundenErhoehen(48)
-        ElseIf _Prog48 = 3 Then
         ElseIf _Prog48 = 4 Then
+            _Betriebsparameter.RundenErhoehen(48)
         ElseIf _Prog48 = 5 Then
         ElseIf _Prog48 = 6 Then
-        ElseIf _Prog48 = 7 Then
-        ElseIf _Prog48 = 8 Then
-        ElseIf _Prog48 = 9 Then
 
             ' Bahnhofsausfahrt
 
-        ElseIf _Prog48 = 10 Then
+        ElseIf _Prog48 = 7 Then
             If _AkustischeSignale > 0 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 1) ' Hupen ein
             End If
-        ElseIf _Prog48 = 11 Then
-        ElseIf _Prog48 = 12 Then
+        ElseIf _Prog48 = 8 Then
+        ElseIf _Prog48 = 9 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Hupen aus
-        ElseIf _Prog48 = 13 Then
-        ElseIf _Prog48 = 14 Then
+        ElseIf _Prog48 = 10 Then
+        ElseIf _Prog48 = 11 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe1)
-        ElseIf _Prog48 = 15 Then
+        ElseIf _Prog48 = 12 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe11)
-        ElseIf _Prog48 = 16 Then
+        ElseIf _Prog48 = 13 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe12)
-        ElseIf _Prog48 = 17 Then
+        ElseIf _Prog48 = 14 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe13)
-        ElseIf _Prog48 = 18 Then
+        ElseIf _Prog48 = 15 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe14)
-        ElseIf _Prog48 = 19 Then
+        ElseIf _Prog48 = 16 Then
             _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe3)
-
-            ' Bahnhofseinfahrt
-
-        ElseIf _Prog48 = 50 Then
-            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion4, 1) ' AnfahrBremsbeschleunigung ein
-            If _Motor = 0 Or _Motor = 2 Then
+        ElseIf _Prog48 = 17 Then
+            If _Motor < 2 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
 
             ' Lok abstellen
 
+        ElseIf _Prog48 = 50 Then
+            '_eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion4, 1) ' AnfahrBremsbeschleunigung ein
+            If _Motor = 0 Or _Motor = 2 Then
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
+            End If
         ElseIf _Prog48 = 51 Then
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 52 Then
@@ -16395,12 +16782,12 @@ Public Class Automatikprogramme
             End If
         ElseIf _Prog48 = 53 Then
         ElseIf _Prog48 = 54 Then
-            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion4, 0) ' AnfahrBremsbeschleunigung aus
+            '_eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion4, 0) ' AnfahrBremsbeschleunigung aus
             If _Fahrzeugbeleuchtung2 = 2 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Hauptfunktion, 0) ' Licht aus
             End If
 
-            ' Lok bremsen (Bahnhofseinfahrt Normalzug von links und von rechts)
+            ' Bahnhofseinfahrt (Bahnhofseinfahrt Normalzug von links und von rechts)
 
         ElseIf _Prog48 = 100 Then
             Prog_Lok48.Interval = V_100
@@ -16437,7 +16824,7 @@ Public Class Automatikprogramme
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 138 Then
             If _Motor < 3 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Motor aus
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
         ElseIf _Prog48 = 139 Then
         ElseIf _Prog48 = 140 Then
@@ -16466,7 +16853,7 @@ Public Class Automatikprogramme
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 168 Then
             If _Motor < 3 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Motor aus
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
         ElseIf _Prog48 = 169 Then
         ElseIf _Prog48 = 170 Then
@@ -16492,27 +16879,26 @@ Public Class Automatikprogramme
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 201 Then
         ElseIf _Prog48 = 202 Then
-        ElseIf _Prog48 = 203 Then
-        ElseIf _Prog48 = 204 Then
-        ElseIf _Prog48 = 205 Then
             If Stufe4 < Stufe3 Then
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe3)
             Else
                 _eb.lokSteuern(48, Klassen.LokEigenschaften.Geschwindigkeit, Stufe4)
             End If
+        ElseIf _Prog48 = 203 Then
+            If _Motor > 1 Then
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
+            End If
+        ElseIf _Prog48 = 204 Then
+            Prog_Lok48.Interval = 2000
+        ElseIf _Prog48 = 205 Then
+            If _AkustischeSignale > 1 Then
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Läuten ein
+            End If
         ElseIf _Prog48 = 206 Then
         ElseIf _Prog48 = 207 Then
-            If _Motor > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor ein
-            End If
         ElseIf _Prog48 = 208 Then
-            Prog_Lok48.Interval = 2000
-        ElseIf _Prog48 = 209 Then
-            If _AkustischeSignale > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 1) ' Hupe ein
-            End If
-        ElseIf _Prog48 = 210 Then
-            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Hupe aus
+            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Läuten aus
+
 
         ElseIf _Prog48 = 220 Then ' Kontakt 3.1 -> (hinter dem Martinstor bergauf)
             Prog_Lok48.Interval = 2000
@@ -16520,30 +16906,28 @@ Public Class Automatikprogramme
         ElseIf _Prog48 = 222 Then
         ElseIf _Prog48 = 223 Then
             If _Motor < 3 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor aus
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
 
         ElseIf _Prog48 = 240 Then ' Kontakt 3.7 <- (hinter der Brücke bergauf)
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 241 Then
-        ElseIf _Prog48 = 242 Then
-            Prog_Lok48.Interval = 1000
-        ElseIf _Prog48 = 243 Then
             If _Motor > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor ein
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
             End If
-        ElseIf _Prog48 = 244 Then
+        ElseIf _Prog48 = 242 Then
             If _AkustischeSignale > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 1) ' Pfiff ein
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Läuten ein
             End If
+        ElseIf _Prog48 = 243 Then
+        ElseIf _Prog48 = 244 Then
         ElseIf _Prog48 = 245 Then
-            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Pfiff aus
+            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Läuten aus
         ElseIf _Prog48 = 246 Then
-        ElseIf _Prog48 = 247 Then
-        ElseIf _Prog48 = 248 Then
             If _Motor < 3 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Motor aus
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
+        ElseIf _Prog48 = 247 Then
 
         ElseIf _Prog48 = 260 Then ' Kontakt 3.3 (links bzw vor der Brücke)
             Prog_Lok48.Interval = 2000
@@ -16554,28 +16938,28 @@ Public Class Automatikprogramme
         ElseIf _Prog48 = 600 Then ' Kontakt 3.5 <- (unter der Burg)
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 601 Then
+            If _AkustischeSignale > 1 Then
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Läuten ein
+            End If
         ElseIf _Prog48 = 602 Then
-            'If _AkustischeSignale > 1 Then
-            '    _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 1) ' Hupe ein
-            'End If
         ElseIf _Prog48 = 603 Then
-            '_eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Hupe aus
+            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Läuten aus
         ElseIf _Prog48 = 604 Then
 
         ElseIf _Prog48 = 620 Then ' Kontakt 3.7 -> (hinter der Brücke bergab)
             Prog_Lok48.Interval = 2000
         ElseIf _Prog48 = 621 Then
-        ElseIf _Prog48 = 622 Then
             If _Motor > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor ein
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
+            End If
+        ElseIf _Prog48 = 622 Then
+            If _AkustischeSignale > 1 Then
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Läuten ein
             End If
         ElseIf _Prog48 = 623 Then
         ElseIf _Prog48 = 624 Then
-            If _AkustischeSignale > 1 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 1) ' Hupe ein
-            End If
         ElseIf _Prog48 = 625 Then
-            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion3, 0) ' Hupe aus
+            _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Läuten aus
 
         ElseIf _Prog48 = 640 Then ' Kontakt 3.1 <- Talfahrt
             Prog_Lok48.Interval = 5000
@@ -16584,7 +16968,7 @@ Public Class Automatikprogramme
         ElseIf _Prog48 = 643 Then
         ElseIf _Prog48 = 644 Then
             If _Motor < 3 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 0) ' Motor aus
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 0) ' Motor aus
             End If
 
         ElseIf _Prog48 = 660 Then ' Kontakt 1.2 -> Talfahrt
@@ -16596,7 +16980,7 @@ Public Class Automatikprogramme
         ElseIf _Prog48 = 665 Then
             If _GlsL48 = 1 Or _GlsL48 = 2 Then
                 If _Motor > 0 Then
-                    _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor ein
+                    _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
                 End If
             End If
         ElseIf _Prog48 = 666 Then
@@ -16619,7 +17003,7 @@ Public Class Automatikprogramme
         ElseIf _Prog48 = 703 Then
         ElseIf _Prog48 = 704 Then
             If _Motor > 0 Then
-                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion2, 1) ' Motor ein
+                _eb.lokSteuern(48, Klassen.LokEigenschaften.Funktion1, 1) ' Motor ein
             End If
         ElseIf _Prog48 = 705 Then
             If _AkustischeSignale > 0 Then
@@ -16793,21 +17177,20 @@ Public Class Automatikprogramme
         ElseIf _Prog49 = 4 Then
         ElseIf _Prog49 = 5 Then
         ElseIf _Prog49 = 6 Then
-        ElseIf _Prog49 = 7 Then
 
             ' Bahnhofsausfahrt
 
-        ElseIf _Prog49 = 8 Then
+        ElseIf _Prog49 = 7 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe1)
-        ElseIf _Prog49 = 9 Then
+        ElseIf _Prog49 = 8 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe11)
-        ElseIf _Prog49 = 10 Then
+        ElseIf _Prog49 = 9 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe12)
-        ElseIf _Prog49 = 11 Then
+        ElseIf _Prog49 = 10 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe13)
-        ElseIf _Prog49 = 12 Then
+        ElseIf _Prog49 = 11 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe14)
-        ElseIf _Prog49 = 13 Then
+        ElseIf _Prog49 = 12 Then
             _eb.lokSteuern(49, Klassen.LokEigenschaften.Geschwindigkeit, Stufe3)
 
             ' Lok abstellen
@@ -18263,7 +18646,7 @@ Public Class Automatikprogramme
         '*** Fahrprogramm Triebwagen 133 009
         '*** Datum: 23.02.2020
 
-        SetText(TextBox1, "Triebwagen 133 009                                                      IBS: nein")
+        SetText(TextBox1, "Triebwagen 133 009                                                      IBS: 25.03.2026 - V3 : 8")
         LoadImage(PictureBox1, "H:\\EB_Media\\LokFotos\\Baureihe_133_04.jpg")
         GeschwindikeitenSetzen(54)
 
@@ -28954,13 +29337,21 @@ Public Class Automatikprogramme
         Ort_Lok3 = 315
         A_StopH = 0
         If _Bhf2_Gleis3 = 0 Then       ' *** kein Halt
-            If _Route_Gleis3 = 0 Or _Route_Gleis3 = 2 Then
-                If _SBhf_Gleis3 > 0 Then
-                    _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
-                Else
-                    _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+            If _Betriebsart0_3Var = 0 Then
+                If _Route_Gleis3 = 0 Or _Route_Gleis3 = 2 Then
+                    If _SBhf_Gleis3 > 0 Then
+                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
+                    Else
+                        _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                    End If
+                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
                 End If
-                _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
+            Else
+                If _SBhf_Gleis3 > 0 Then
+                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
+                Else
+                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                End If
             End If
             _LokStufen.EinzelLokSenden(3, 3)
             _StopZug3 = 0
@@ -29138,6 +29529,12 @@ Public Class Automatikprogramme
                     _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
                 Else
                     _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                End If
+            Else
+                If _SBhf_Gleis4 > 0 Then
+                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
+                Else
+                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
                 End If
             End If
             _LokStufen.EinzelLokSenden(4, 3)
@@ -34247,6 +34644,7 @@ Public Class Automatikprogramme
         ' ***
         ' *** Bahnhofsausfahrt Zug auf Gleis 3
         ' ***
+
         BahnhofsausfahrtLok3(Kontakt)
 
         BergfahrtLok3(Kontakt)
@@ -34260,7 +34658,18 @@ Public Class Automatikprogramme
             ObenLang103Lok3()
         End If
         If Kontakt.Modul = 0 And Kontakt.Adresse = 5 And Kontakt.status = True And AutomatikParameter = 306 Then
-            ObenLang104Lok3()
+            If _SBhf_Gleis3 = 3 Then                '*** Halt
+                _Zugwechsel = 0
+                _LokStufen.EinzelLokSenden(3, 0)
+                _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
+                Button53.BackColor = Drawing.Color.Red
+                Ort_Lok3 = 302
+                Timer_EinzelLok3.Interval = Warte3SB
+                Timer_EinzelLok3.Start()
+            Else
+                AutomatikParameter = 307
+            End If
+            'ObenLang104Lok3()
         End If
         If Kontakt.Modul = 0 And Kontakt.Adresse = 4 And Kontakt.status = True And AutomatikParameter = 307 Then
             'ObenLang105Lok3()
@@ -34399,6 +34808,7 @@ Public Class Automatikprogramme
         ' ***
         ' *** Bahnhofsausfahrt Zug auf Gleis 4
         ' ***
+
         BahnhofsausfahrtLok4(Kontakt)
 
         BergfahrtLok4(Kontakt)
@@ -34412,7 +34822,16 @@ Public Class Automatikprogramme
             ObenLang103Lok4()
         End If
         If Kontakt.Modul = 0 And Kontakt.Adresse = 5 And Kontakt.status = True And AutomatikParameter = 406 Then
-            ObenLang104Lok4()
+            If _SBhf_Gleis4 = 4 Then                '*** Halt
+                _Zugwechsel = 0
+                _LokStufen.EinzelLokSenden(4, 0)
+                _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
+                Button54.BackColor = Drawing.Color.Red
+                Ort_Lok4 = 402
+                Timer_EinzelLok4.Interval = Warte4SB
+                Timer_EinzelLok4.Start()
+            End If
+            'ObenLang104Lok4()
         End If
         If Kontakt.Modul = 0 And Kontakt.Adresse = 4 And Kontakt.status = True And AutomatikParameter = 407 Then
             'ObenLang105Lok4()
@@ -36627,6 +37046,125 @@ Public Class Automatikprogramme
             _AutomatikParameterH = 0
         End If
     End Sub
+    Private Sub Betriebsart3_0Var3(ByVal Kontakt As Klassen.Kontakt)
+        ' *** Betriebsart 1/2=3 und ' *** Betriebsart 3/4=0
+        ' ***
+        ' *** Datum:          08.11.2026
+        ' ***
+        ' *** steuert die Fahrt des Zuges auf Gleis 1 und 2
+        ' ***                
+        ' ***
+
+        ' ***
+        ' *** Bahnhofsausfahrt Zug auf Gleis 1
+        ' ***
+
+        BahnhofsausfahrtLok1(Kontakt)
+
+        NurUntenLok1(Kontakt)
+
+        ' ***
+        ' ***   Anhalten Lok1 im Bahnhof
+        ' ***
+        If Kontakt.Modul = 0 And Kontakt.Adresse = 1 And Kontakt.status = True And AutomatikParameter = 120 Then
+            Ort_Lok1 = 100
+            Ort_Lok2 = 205
+            _AutomatikParameterH = 121
+            If A_Stop = 0 Then
+                A_StopH = 0
+                If _Bhf_Gleis1 = 0 Then
+                    _StopZug1 = 0
+                    AutomatikParameter = 121
+                ElseIf _Bhf_Gleis1 = 2 Then
+                    _StopZug1 = 2
+                    _Route_Gleis2 = ARoute_Lok2
+                    ButtonsVisible(999)
+                    StopStart120Lok(1, 2)
+                Else
+                    _StopZug1 = 1
+                    StopStart120Lok(1, 1)
+                End If
+            Else
+                A_StopH = 1
+                _StopZug1 = 1
+                StopStart120Lok(1, 1)
+            End If
+        End If
+        If Kontakt.Modul = 0 And Kontakt.Adresse = 0 And Kontakt.status = True And _AutomatikParameterH = 121 Then
+            If _StopZug1 = 0 And A_StopH = 0 Then
+                If _Route_Gleis1 = 0 And _Route_Gleis2 = 0 Then
+                    ' *** keine Aktion wenn beide Züge unten fahren
+                ElseIf _Route_Gleis1 = 1 And _Route_Gleis2 = 1 Then
+                    ' *** keine Aktion wenn beide Züge oben kurz fahren
+                Else
+                    If _Route_Gleis1 = 0 Then
+                        _eb.weicheSchalten(17, Klassen.WeichenRichtung.links)
+                    ElseIf _Route_Gleis1 = 1 Then
+                        _eb.weicheSchalten(17, Klassen.WeichenRichtung.rechts)
+                        _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
+                    ElseIf _Route_Gleis1 = 2 Then
+                        _eb.weicheSchalten(17, Klassen.WeichenRichtung.links)
+                    End If
+                End If
+                AutomatikParameter = 100
+            Else
+                If _NachlaufZug1 = False Then
+                    StopZug1()
+                    Zug1(abstellen)
+                Else
+                    Zug1(nachlauf)
+                End If
+            End If
+            _AutomatikParameterH = 0
+        End If
+
+
+        If Kontakt.Modul = 0 And Kontakt.Adresse = 3 And Kontakt.status = False And (AutomatikParameter = 200 Or AutomatikParameter = 206) Then
+            AutomatikParameter = 210
+        End If
+
+        ' ***
+        ' *** Ankunft im Bahnhof
+        ' ***
+        If Kontakt.Modul = 0 And Kontakt.Adresse = 2 And Kontakt.status = True And AutomatikParameter = 210 Then
+            Ort_Lok1 = 100
+            Ort_Lok2 = 205
+            _AutomatikParameterH = 221
+            If A_Stop = 0 Then
+                A_StopH = 0
+                If _Bhf2_Gleis2 = 0 Then
+                    _StopZug2 = 0
+                    AutomatikParameter = 221
+                ElseIf _Bhf2_Gleis2 = 1 Then
+                    _StopZug2 = 2
+                    _Route_Gleis1 = ARoute_Lok1
+                    ButtonsVisible(999)
+                    StopStart120Lok(2, 1)
+                Else
+                    _StopZug2 = 2
+                    StopStart120Lok(2, 2)
+                End If
+            Else
+                A_StopH = 1
+                _StopZug2 = 2
+                StopStart120Lok(2, 2)
+            End If
+        End If
+        If Kontakt.Modul = 0 And Kontakt.Adresse = 3 And Kontakt.status = True And _AutomatikParameterH = 221 Then
+            If _StopZug2 = 0 And A_StopH = 0 Then
+                AutomatikParameter = 200
+            Else
+                'Zug2(nachlauf)
+                If _NachlaufZug2 = False Then
+                    StopZug2()
+                    Zug2(abstellen)
+                Else
+                    Zug2(nachlauf)
+                End If
+            End If
+            _AutomatikParameterH = 0
+        End If
+    End Sub
     Private Sub Betriebsart3_0Var1(ByVal Kontakt As Klassen.Kontakt)
         ' ***
         ' *** Betriebsart 1/2=3 und ' *** Betriebsart 3/4=0 Variante 1
@@ -38503,11 +39041,9 @@ Public Class Automatikprogramme
                     Else
                         Betriebsart0_5(Kontakt)
                     End If
-                    'Betriebsart0_5(Kontakt)
                 End If
 
                 If Betriebsart12 = 1 And Betriebsart34 = 0 Then
-                    'Betriebsart1_0(Kontakt)
                     If _Betriebsart1_0Var = 1 Then
                         Betriebsart1_0Var1(Kontakt)
                     Else
@@ -38555,6 +39091,8 @@ Public Class Automatikprogramme
                         Betriebsart3_0Var1(Kontakt)
                     ElseIf _Betriebsart3_0Var = 2 Then
                         Betriebsart3_0Var2(Kontakt)
+                    ElseIf _Betriebsart3_0Var = 3 Then
+                        Betriebsart3_0Var3(Kontakt)
                     End If
                 End If
 
@@ -38635,32 +39173,38 @@ Public Class Automatikprogramme
         If _Betriebsart3_5Var = 0 Then
             LoadImage(PictureBox4, GetEngineImagePath(NumericUpDown10.Value))
             LoadImage(PictureBox5, GetEngineImagePath(NumericUpDown11.Value))
-            '_Loknummer_3A = NumericUpDown10.Value
-            '_daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3A)
-            '_Loknummer_4A = NumericUpDown11.Value
-            '_daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4A)
+            _Loknummer_3A = NumericUpDown10.Value
+            _daten?.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3A)
+            _Loknummer_4A = NumericUpDown11.Value
+            _daten?.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4A)
         Else
             If _Vorwahl_Lok3 = 0 Then
                 LoadImage(PictureBox4, GetEngineImagePath(NumericUpDown10.Value))
                 LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_3B))
-                '_Loknummer_3A = NumericUpDown10.Value
-                '_daten.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
+                _Loknummer_3A = NumericUpDown10.Value
+                _daten?.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
             Else
                 LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
                 LoadImage(PictureBox5, GetEngineImagePath(NumericUpDown10.Value))
-                '_Loknummer_3B = NumericUpDown10.Value
-                '_daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
+                _Loknummer_3B = NumericUpDown10.Value
+                _daten?.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
+                _daten?.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
             End If
             If _Vorwahl_Lok4 = 0 Then
                 LoadImage(PictureBox6, GetEngineImagePath(NumericUpDown11.Value))
                 LoadImage(PictureBox7, GetEngineImagePath(_Loknummer_4B))
-                '_Loknummer_4A = NumericUpDown11.Value
-                '_daten.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
+                _Loknummer_4A = NumericUpDown11.Value
+                _daten?.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
+                _daten?.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
+                _daten?.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
             Else
                 LoadImage(PictureBox6, GetEngineImagePath(_Loknummer_4A))
                 LoadImage(PictureBox7, GetEngineImagePath(NumericUpDown11.Value))
-                '_Loknummer_4B = NumericUpDown11.Value
-                '_daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
+                _Loknummer_4B = NumericUpDown11.Value
+                _daten?.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
+                _daten?.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
+                _daten?.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
+                _daten?.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
             End If
         End If
 
@@ -40437,6 +40981,186 @@ Public Class Automatikprogramme
         '_Musicplayer.controls.stop()
     End Sub
 
+    Private Sub PicturesVisible(Variante As Integer)
+        If Variante = 0 Then       ' Start
+            PictureBox1.Visible = 0
+            PictureBox2.Visible = 1
+            PictureBox3.Visible = 0
+            PictureBox4.Visible = 0
+            PictureBox5.Visible = 0
+            PictureBox6.Visible = 0
+            PictureBox7.Visible = 0
+            TextBox1.Visible = 1
+            TextBox2.Visible = 0
+            TextBox3.Visible = 0
+            TextBox4.Visible = 0
+            TextBox5.Visible = 0
+            TextBox6.Visible = 1
+            TextBox7.Visible = 1
+            If _Betriebsart3_5Var = 0 Then
+                TextBox2.Text = "Zug1 im Bahnhof:  <---"
+                TextBox3.Text = "Zug2 im Bahnhof:  <---"
+                TextBox4.Text = "Zug3 im Bahnhof:  --->"
+                TextBox5.Text = "Zug4 im Bahnhof:  --->"
+                TextBox6.Text = ""
+                TextBox7.Text = "kein Zug im Schattenbahnhof"
+                LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
+                LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
+                LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
+                LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_4A))
+                If Betriebsart12 = 0 Then
+                    TextBox2.Visible = 0
+                    TextBox3.Visible = 0
+                    PictureBox2.Visible = 0
+                    PictureBox3.Visible = 0
+                End If
+                If Betriebsart12 = 1 Then
+                    TextBox2.Visible = 1
+                    TextBox3.Visible = 0
+                    PictureBox2.Visible = 1
+                    PictureBox3.Visible = 0
+                    If _Betriebsart1_0Var = 0 Then
+                        TextBox6.Text = "fährt vorwärts über den inneren Kreis (Standard)"
+                    Else
+                        TextBox6.Text = "fährt rückwärts über den inneren Kreis"
+                    End If
+                End If
+                If Betriebsart12 = 2 Then
+                    TextBox2.Visible = 0
+                    TextBox3.Visible = 1
+                    PictureBox2.Visible = 0
+                    PictureBox3.Visible = 1
+                    If _Betriebsart2_0Var = 0 Then
+                        TextBox3.Text = "Zug 2 : <--"
+                        TextBox6.Text = "fährt vorwärts über den inneren Kreis (Standard)"
+                    Else
+                        TextBox3.Text = "Zug 2 : -->"
+                        TextBox6.Text = "fährt rückwärts über Gleis 2"
+                    End If
+                End If
+                If Betriebsart12 = 3 Then
+                    TextBox2.Visible = 1
+                    TextBox3.Visible = 1
+                    'TextBox5.Visible = 1
+                    'TextBox6.Visible = 1
+                    PictureBox2.Visible = 1
+                    PictureBox3.Visible = 1
+                    TextBox2.Text = "Zug1 im Bahnhof:  <---"
+                    TextBox3.Text = "Zug2 im Bahnhof:  <---"
+                    If _Betriebsart3_0Var = 2 Then
+                        TextBox2.Text = "Zug1 im Bahnhof:  <---"
+                        TextBox3.Text = "Zug2 im Bahnhof:  --->"
+                        'TextBox5.Text = "a fährt vorwärts über den inneren Kreis (Standard)"
+                        'TextBox6.Text = "b fährt vorwärts über den äußeren Kreis (Standard)"
+                    End If
+                    If _Betriebsart3_0Var = 3 Then
+                        TextBox2.Text = "Zug1 im Bahnhof:  <---"
+                        TextBox3.Text = "Zug2 im Bahnhof:  --->"
+                        'TextBox5.Text = "a fährt vorwärts über den inneren Kreis (Standard)"
+                        'TextBox6.Text = "b fährt vorwärts über den äußeren Kreis (Standard)"
+                    End If
+                End If
+                If Betriebsart34 = 0 Then
+                    TextBox4.Visible = 0
+                    TextBox5.Visible = 0
+                    PictureBox4.Visible = 0
+                    PictureBox5.Visible = 0
+                End If
+                If Betriebsart34 = 3 Then
+                    TextBox4.Visible = 1
+                    TextBox5.Visible = 0
+                    PictureBox4.Visible = 1
+                    PictureBox5.Visible = 0
+                    TextBox4.Text = "Zug 3 : -->"
+                    TextBox5.Text = ""
+                    If _Betriebsart0_3Var = 0 Then
+                        TextBox4.Text = "Zug3 im Bahnhof: --->"
+                        TextBox6.Text = "Zug fährt über den äußeren Kreis (Standard)"
+                        TextBox7.Text = "kein Zug im Schattenbahnhof"
+                    Else
+                        TextBox4.Text = "Zug3 im Bahnhof: --->"
+                        TextBox6.Text = "Zug fährt über den inneren Kreis"
+                        TextBox7.Text = "kein Zug im Schattenbahnhof"
+                    End If
+                End If
+                If Betriebsart34 = 4 Then
+                    TextBox4.Visible = 0
+                    TextBox5.Visible = 1
+                    PictureBox4.Visible = 0
+                    PictureBox5.Visible = 1
+                    If _Betriebsart0_4Var = 0 Then
+                        TextBox4.Text = "Zug 4 : -->"
+                        TextBox6.Text = "fährt vorwärts über den äußeren Kreis (Standard)"
+                        TextBox7.Text = "kein Zug im Schattenbahnhof"
+                    ElseIf _Betriebsart0_4Var = 1 Then
+                        TextBox4.Text = "Zug 4 : -->"
+                        TextBox6.Text = "fährt vorwärts über den inneren Kreis"
+                        TextBox7.Text = "kein Zug im Schattenbahnhof"
+                    ElseIf _Betriebsart0_4Var = 2 Then
+                        TextBox4.Text = "Zug 4 : -->"
+                        TextBox6.Text = "fährt vorwärts über den äußeren Kreis"
+                        TextBox7.Text = "kein Zug im Schattenbahnhof"
+                    End If
+                End If
+                If Betriebsart34 = 5 Then
+                    TextBox4.Visible = 1
+                    TextBox5.Visible = 1
+                    PictureBox4.Visible = 1
+                    PictureBox5.Visible = 1
+                End If
+
+                'PictureBox2.Visible = 1
+                'PictureBox3.Visible = 1
+                'PictureBox4.Visible = 1
+                'PictureBox5.Visible = 1
+                'PictureBox6.Visible = 0
+                'PictureBox7.Visible = 0
+            Else
+                TextBox2.Text = "Zug1 im Bahnhof:  <---"
+                TextBox3.Text = "Zug2 im Bahnhof:  --->"
+                TextBox4.Text = "Zug3 im Schattenbahnhof:   <---"
+                TextBox5.Text = "Zug4 im Schattenbahnhof:   --->"
+                TextBox6.Text = "Zug5 im Bahnhof:  --->"
+                TextBox7.Text = "Zug6 im Bahnhof Titisee:   <---"
+                LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
+                LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
+                LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
+                LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_3B))
+                LoadImage(PictureBox6, GetEngineImagePath(_Loknummer_4A))
+                LoadImage(PictureBox7, GetEngineImagePath(_Loknummer_4B))
+                PictureBox2.Visible = 1
+                PictureBox3.Visible = 1
+                PictureBox4.Visible = 1
+                PictureBox5.Visible = 1
+                PictureBox6.Visible = 1
+                PictureBox7.Visible = 1
+                TextBox1.Visible = 1
+                TextBox2.Visible = 1
+                TextBox3.Visible = 1
+                TextBox4.Visible = 1
+                TextBox5.Visible = 1
+                TextBox6.Visible = 1
+                TextBox7.Visible = 1
+            End If
+        Else                       ' Betrieb
+            PictureBox1.Visible = 1
+            PictureBox2.Visible = 0
+            PictureBox3.Visible = 0
+            PictureBox4.Visible = 0
+            PictureBox5.Visible = 0
+            PictureBox6.Visible = 0
+            PictureBox7.Visible = 0
+            TextBox1.Visible = 1
+            TextBox2.Visible = 0
+            TextBox3.Visible = 0
+            TextBox4.Visible = 0
+            TextBox5.Visible = 0
+            TextBox6.Visible = 0
+            TextBox7.Visible = 0
+        End If
+
+    End Sub
+
     Private Sub ButtonsVisible(Button As Integer)
         Routen(Button21, _Route_Gleis1)
         Routen(Button22, _Route_Gleis2)
@@ -40453,6 +41177,8 @@ Public Class Automatikprogramme
 
         Button36.Visible = False
         Button37.Visible = False
+        Button45.Visible = False
+        Button46.Visible = False
 
         Button15.Visible = False
         Button16.Visible = False
@@ -41853,57 +42579,74 @@ Public Class Automatikprogramme
                     Button92.Visible = True
 
                 Else
-
-                    If _Route_Gleis1 = 0 Then
-                        Button31.Visible = True
-                        Button51.Visible = True
-                        Button61.Visible = False
-                        Button71.Visible = False
+                    If _Betriebsart3_0Var = 3 Then
+                        Button31.Visible = True     ' Altenstein <-
+                        Button51.Visible = True    ' Schattenbahnhof
+                        Button61.Visible = False     ' Bärental
+                        Button71.Visible = False    ' Altenstein ->
                         Button81.Visible = False
                         Button91.Visible = False
 
-                    ElseIf _Route_Gleis1 = 1 Then
-                        Button31.Visible = True
-                        Button51.Visible = False
-                        Button61.Visible = True
-                        Button71.Visible = False
-                        Button81.Visible = False
-                        Button91.Visible = True
-
-                    ElseIf _Route_Gleis1 = 2 Then
-                        Button31.Visible = True
-                        Button51.Visible = True
-                        Button61.Visible = True
-                        Button71.Visible = True
-                        Button81.Visible = True
-                        Button91.Visible = True
-
-                    End If
-                    If _Route_Gleis2 = 0 Then
-                        Button32.Visible = True
-                        Button52.Visible = True
-                        Button62.Visible = False
-                        Button72.Visible = False
+                        Button32.Visible = False    ' Altenstein <-
+                        Button52.Visible = True   ' Schattenbahnhof
+                        Button62.Visible = False     ' Bärental
+                        Button72.Visible = True     ' Altenstein ->
                         Button82.Visible = False
                         Button92.Visible = False
 
-                    ElseIf _Route_Gleis2 = 1 Then
-                        Button32.Visible = True
-                        Button52.Visible = False
-                        Button62.Visible = True
-                        Button72.Visible = False
-                        Button82.Visible = False
-                        Button92.Visible = True
+                    Else
+                        If _Route_Gleis1 = 0 Then
+                            Button31.Visible = True
+                            Button51.Visible = True
+                            Button61.Visible = False
+                            Button71.Visible = False
+                            Button81.Visible = False
+                            Button91.Visible = False
 
-                    ElseIf _Route_Gleis2 = 2 Then
-                        Button32.Visible = True
-                        Button52.Visible = True
-                        Button62.Visible = True
-                        Button72.Visible = True
-                        Button82.Visible = True
-                        Button92.Visible = True
+                        ElseIf _Route_Gleis1 = 1 Then
+                            Button31.Visible = True
+                            Button51.Visible = False
+                            Button61.Visible = True
+                            Button71.Visible = False
+                            Button81.Visible = False
+                            Button91.Visible = True
 
+                        ElseIf _Route_Gleis1 = 2 Then
+                            Button31.Visible = True
+                            Button51.Visible = True
+                            Button61.Visible = True
+                            Button71.Visible = True
+                            Button81.Visible = True
+                            Button91.Visible = True
+
+                        End If
+                        If _Route_Gleis2 = 0 Then
+                            Button32.Visible = True
+                            Button52.Visible = True
+                            Button62.Visible = False
+                            Button72.Visible = False
+                            Button82.Visible = False
+                            Button92.Visible = False
+
+                        ElseIf _Route_Gleis2 = 1 Then
+                            Button32.Visible = True
+                            Button52.Visible = False
+                            Button62.Visible = True
+                            Button72.Visible = False
+                            Button82.Visible = False
+                            Button92.Visible = True
+
+                        ElseIf _Route_Gleis2 = 2 Then
+                            Button32.Visible = True
+                            Button52.Visible = True
+                            Button62.Visible = True
+                            Button72.Visible = True
+                            Button82.Visible = True
+                            Button92.Visible = True
+
+                        End If
                     End If
+
                 End If
 
 
@@ -42676,64 +43419,27 @@ Public Class Automatikprogramme
     Private Sub Button10_Click(sender As System.Object, e As System.EventArgs) Handles Button10.Click
         If Betriebsart = 0 Then
             Betriebsart = 1
-            'TextBox2.Text = "Betriebart 1"
-            'TextBox3.Text = ""
-            'TextBox4.Text = ""
-            'TextBox5.Text = ""
         ElseIf Betriebsart = 1 Then
             Betriebsart = 2
-            'TextBox2.Text = "Betriebart 2"
-            'TextBox3.Text = "alle Züge fahren koordiniert"
-            'TextBox4.Text = ""
-            'TextBox5.Text = ""
         ElseIf Betriebsart = 2 Then
             Betriebsart = 0
-            'TextBox2.Text = "Betriebart 0"
-            'TextBox3.Text = "Automatik ausgeschaltet"
-            'TextBox4.Text = ""
-            'TextBox5.Text = ""
         Else
             Betriebsart = 0
         End If
         _Weichen_in_Startposition = False
         _Signale_in_Startposition = False
-        PictureBox1.Visible = 0
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 1
-        TextBox5.Visible = 1
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     Private Sub Button11_Click(sender As System.Object, e As System.EventArgs) Handles Button11.Click
         If Betriebsart12 = 0 Then
             Betriebsart12 = 1
-            TextBox2.Text = "Zug 1 : <--"
-            TextBox3.Text = ""
-            PictureBox2.Visible = 1
-            PictureBox3.Visible = 0
-            'TextBox4.Text = ""
-            'TextBox5.Text = ""
         ElseIf Betriebsart12 = 1 Then
             Betriebsart12 = 2
-            TextBox2.Text = ""
-            TextBox3.Text = "Zug 2 : <--"
-            PictureBox2.Visible = 0
-            PictureBox3.Visible = 1
-            'TextBox4.Text = ""
         ElseIf Betriebsart12 = 2 Then
             Betriebsart12 = 3
-            TextBox2.Text = "Zug 1 : <--"
-            TextBox3.Text = "Zug 2 : <--"
-            PictureBox2.Visible = 1
-            PictureBox3.Visible = 1
-            'TextBox4.Text = ""
         ElseIf Betriebsart12 = 3 Then
             Betriebsart12 = 0
-            TextBox2.Text = ""
-            TextBox3.Text = ""
-            PictureBox2.Visible = 0
-            PictureBox3.Visible = 0
-            'TextBox4.Text = ""
         Else
             Betriebsart12 = 0
         End If
@@ -42750,37 +43456,18 @@ Public Class Automatikprogramme
         TextBox1.Text = " "
         Button43.BackColor = Drawing.Color.White
         PictureBox1.Visible = 0
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 1
-        TextBox5.Visible = 1
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     Private Sub Button12_Click(sender As System.Object, e As System.EventArgs) Handles Button12.Click
         If Betriebsart34 = 0 Then
             Betriebsart34 = 3
-            TextBox4.Text = "Zug 3 : <--"
-            TextBox5.Text = ""
-            PictureBox4.Visible = 1
-            PictureBox5.Visible = 0
         ElseIf Betriebsart34 = 3 Then
             Betriebsart34 = 4
-            TextBox4.Text = ""
-            TextBox5.Text = "Zug 4 : <--"
-            PictureBox4.Visible = 0
-            PictureBox5.Visible = 1
         ElseIf Betriebsart34 = 4 Then
             Betriebsart34 = 5
-            TextBox4.Text = "Zug 3 : <--"
-            TextBox5.Text = "Zug 4 : <--"
-            PictureBox4.Visible = 1
-            PictureBox5.Visible = 1
         ElseIf Betriebsart34 = 5 Then
             Betriebsart34 = 0
-            TextBox4.Text = ""
-            TextBox5.Text = ""
-            PictureBox4.Visible = 0
-            PictureBox5.Visible = 0
         Else
             Betriebsart34 = 0
         End If
@@ -42796,11 +43483,7 @@ Public Class Automatikprogramme
         Button19.Text = "V0"
         TextBox1.Text = " "
         Button43.BackColor = Drawing.Color.White
-        PictureBox1.Visible = 0
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 1
-        TextBox5.Visible = 1
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     ' *** Fahrplan
@@ -42864,25 +43547,13 @@ Public Class Automatikprogramme
             Warte4TA = NumericUpDown4.Value * 1000
             Warte4DI = NumericUpDown4.Value * 1000
         End If
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
 
     ' *** Betriebsart Varianten
     Private Sub Button40_Click(sender As Object, e As EventArgs) Handles Button40.Click
         '*** Betriebsartvarianten für Gleis 1
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 0
-        TextBox5.Visible = 0
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
-        PictureBox2.Visible = 1
-        PictureBox3.Visible = 0
-        PictureBox4.Visible = 0
-        PictureBox5.Visible = 0
-        PictureBox6.Visible = 0
-        PictureBox7.Visible = 0
 
         _Betriebsart2_0Var = 0
         _Betriebsart3_0Var = 0
@@ -42900,8 +43571,6 @@ Public Class Automatikprogramme
         If _Betriebsart1_0Var = 0 Then
             _Betriebsart1_0Var = 1
             Button40.Text = "V1"
-            TextBox2.Text = "Zug 1 : <--"
-            TextBox3.Text = "fährt rückwärts über den inneren Kreis"
             _Route_Gleis1 = 2
             _daten.write_to_table(AutomatikParameterTableName, 3, _Route_Gleis1)
             ARoute_Lok1 = _Route_Gleis1
@@ -42911,8 +43580,6 @@ Public Class Automatikprogramme
         Else
             _Betriebsart1_0Var = 0
             Button40.Text = "V0"
-            TextBox2.Text = "Zug 1 : <--"
-            TextBox3.Text = "fährt vorwärts über den inneren Kreis (Standard)"
             Diagonale_Gleis1 = 0
             Diagonale_Gleis2 = 0
             _GleisFrei3 = 0
@@ -42922,24 +43589,11 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 57, _Betriebsart1_0Var)
         _Weichen_in_Startposition = False
         _Signale_in_Startposition = False
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     Private Sub Button44_Click(sender As Object, e As EventArgs) Handles Button44.Click
         '*** Betriebsartvarianten für Gleis 2
-        TextBox2.Visible = 0
-        TextBox3.Visible = 1
-        TextBox4.Visible = 0
-        TextBox5.Visible = 0
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
-        PictureBox2.Visible = 0
-        PictureBox3.Visible = 1
-        PictureBox4.Visible = 0
-        PictureBox5.Visible = 0
-        PictureBox6.Visible = 0
-        PictureBox7.Visible = 0
-
         _Betriebsart1_0Var = 0
         _Betriebsart3_0Var = 0
         _Betriebsart0_3Var = 0
@@ -42956,29 +43610,28 @@ Public Class Automatikprogramme
         If _Betriebsart2_0Var = 0 Then
             _Betriebsart2_0Var = 1
             Button44.Text = "V1"
-            TextBox3.Text = "Zug2 : --> "
             _Route_Gleis2 = 1
             _daten.write_to_table(AutomatikParameterTableName, 4, _Route_Gleis2)
             ARoute_Lok2 = _Route_Gleis2
         Else
             _Betriebsart2_0Var = 0
             Button44.Text = "V0"
-            TextBox3.Text = "Zug2 : <--"
         End If
         _daten.write_to_table(AutomatikParameterTableName, 61, _Betriebsart2_0Var)
         _Weichen_in_Startposition = False
         _Signale_in_Startposition = False
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     Private Sub Button19_Click(sender As System.Object, e As System.EventArgs) Handles Button19.Click
         '*** Betriebsartvarianten für Gleise 1 und 2
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 0
-        TextBox5.Visible = 0
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
+        'TextBox2.Visible = 1
+        'TextBox3.Visible = 1
+        'TextBox4.Visible = 1
+        'TextBox5.Visible = 1
+        'TextBox6.Visible = 1
+        'TextBox7.Visible = 0
+        'PictureBox1.Visible = 0
 
         _Betriebsart1_0Var = 0
         _Betriebsart2_0Var = 0
@@ -42993,13 +43646,14 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 56, _Betriebsart0_5Var)
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
-        TextBox2.Text = "Zug1 und Zug2"
-
         If _Betriebsart3_0Var = 0 Then
             _Betriebsart3_0Var = 1
             Button19.Text = "V1"
-            TextBox3.Text = "Züge 1 und 2 fahren hintereinander über Gleis 1 und 2
-                            (Route OBEN LANG ist festgelegt)"
+            'TextBox2.Text = "Zug1 : <--- "
+            'TextBox3.Text = "Zug2 : <--- "
+            'TextBox4.Text = "Züge fahren hintereinander über Gleis 1 und 2"
+            'TextBox5.Text = "Route OBEN LANG ist festgelegt"
+            'TextBox6.Text = "kein Zug im Schattenbahnhof"
             _Route_Gleis1 = 2
             _daten.write_to_table(AutomatikParameterTableName, 3, _Route_Gleis1)
             ARoute_Lok1 = _Route_Gleis1
@@ -43041,8 +43695,11 @@ Public Class Automatikprogramme
         ElseIf _Betriebsart3_0Var = 1 Then
             _Betriebsart3_0Var = 2
             Button19.Text = "V2"
-            TextBox3.Text = "Zug1 fährt oben kurz in Standardrichtung 
-            Zug2 fährt oben kurz in Gegenrichtung"
+            'TextBox2.Text = "Zug1 : <--- "
+            'TextBox3.Text = "Zug2 : ---> "
+            'TextBox4.Text = "Zug1 fährt oben kurz in Standardrichtung"
+            'TextBox5.Text = "Zug2 fährt oben kurz in Gegenrichtung"
+            'TextBox6.Text = "kein Zug im Schattenbahnhof"
             _Route_Gleis1 = 1
             _daten.write_to_table(AutomatikParameterTableName, 3, _Route_Gleis1)
             ARoute_Lok1 = _Route_Gleis1
@@ -43079,12 +43736,65 @@ Public Class Automatikprogramme
             Button91.BackColor = Drawing.Color.LightGreen
             Button92.Text = "kein Halt"
             Button92.BackColor = Drawing.Color.LightGreen
-
+            PicturesVisible(0)
             ButtonsVisible(999)
+
+        ElseIf _Betriebsart3_0Var = 2 Then
+            _Betriebsart3_0Var = 3
+            Button19.Text = "V3"
+            'TextBox2.Text = "Zug1 : <--- "
+            'TextBox3.Text = "Zug2 : ---> "
+            'TextBox4.Text = "Zug1 fährt oben kurz in Standardrichtung"
+            'TextBox5.Text = "Zug2 fährt oben kurz in Gegenrichtung"
+            'TextBox6.Text = "kein Zug im Schattenbahnhof"
+            _Route_Gleis1 = 0
+            _daten.write_to_table(AutomatikParameterTableName, 3, _Route_Gleis1)
+            ARoute_Lok1 = _Route_Gleis1
+            _Route_Gleis2 = 0
+            _daten.write_to_table(AutomatikParameterTableName, 4, _Route_Gleis2)
+            ARoute_Lok2 = _Route_Gleis2
+            '_Bhf_Gleis1 = 1
+            '_Bhf_Gleis2 = 2
+            '_Bhf2_Gleis1 = 1
+            '_Bhf2_Gleis2 = 2
+            '_SBhf_Gleis1 = 2
+            '_SBhf_Gleis2 = 1
+            Diagonale_Gleis1 = 0
+            Diagonale_Gleis2 = 0
+            Talstrecke_Gleis1 = 0
+            Talstrecke_Gleis2 = 0
+            'Button31.Text = "Halt"
+            'Button31.BackColor = Drawing.Color.LightYellow
+            'Button32.Text = "Halt"
+            'Button32.BackColor = Drawing.Color.LightYellow
+            'Button71.Text = "Halt"
+            'Button71.BackColor = Drawing.Color.LightYellow
+            'Button72.Text = "Halt"
+            'Button72.BackColor = Drawing.Color.LightYellow
+            'Button51.Text = "Wechsel > 2"
+            'Button51.BackColor = Drawing.Color.LightYellow
+            'Button52.Text = "Wechsel > 1"
+            'Button52.BackColor = Drawing.Color.LightYellow
+            'Button81.Text = "Wechsel > 2"
+            'Button81.BackColor = Drawing.Color.LightYellow
+            'Button82.Text = "Wechsel > 1"
+            'Button82.BackColor = Drawing.Color.LightYellow
+            Button91.Text = "kein Halt"
+            Button91.BackColor = Drawing.Color.LightGreen
+            Button92.Text = "kein Halt"
+            Button92.BackColor = Drawing.Color.LightGreen
+            PicturesVisible(0)
+            ButtonsVisible(999)
+
         Else
             _Betriebsart3_0Var = 0
             Button19.Text = "V0"
-            TextBox4.Text = "Züge 1 und 2 fahren über die gewählten Routen (Standard)"
+            'TextBox2.Text = "Zug1 : <--- "
+            'TextBox3.Text = "Zug2 : <--- "
+            'TextBox4.Text = "Standard"
+            'TextBox5.Text = ""
+            'TextBox6.Text = "kein Zug im Schattenbahnhof"
+            PicturesVisible(0)
             ButtonsVisible(999)
         End If
         _daten.write_to_table(AutomatikParameterTableName, 65, _Betriebsart3_0Var)
@@ -43093,14 +43803,6 @@ Public Class Automatikprogramme
     End Sub
     Private Sub Button30_Click(sender As System.Object, e As System.EventArgs) Handles Button30.Click
         '*** Betriebsartvarianten für Gleise 3
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 0
-        TextBox5.Visible = 0
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
-
         _Betriebsart1_0Var = 0
         _Betriebsart2_0Var = 0
         _Betriebsart3_0Var = 0
@@ -43114,21 +43816,19 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 56, _Betriebsart0_5Var)
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
-        TextBox2.Text = "Zug3"
-
         If _Betriebsart0_3Var = 0 Then
             _Betriebsart0_3Var = 1
             Button30.Text = "V1"
-            TextBox3.Text = "Züge fahren über den inneren Kreis 
-            (wie die Züge von Gleis 1 und 2)"
             _Route_Gleis3 = 2
             _daten.write_to_table(AutomatikParameterTableName, 5, _Route_Gleis3)
             ARoute_Lok3 = _Route_Gleis3
+            PicturesVisible(0)
             ButtonsVisible(999)
         Else
             _Betriebsart0_3Var = 0
             Button30.Text = "V0"
-            TextBox2.Text = "Züge fahren über den äußeren Kreis"
+            PicturesVisible(0)
+            ButtonsVisible(999)
         End If
         _daten.write_to_table(AutomatikParameterTableName, 54, _Betriebsart0_3Var)
         _Weichen_in_Startposition = False
@@ -43136,14 +43836,6 @@ Public Class Automatikprogramme
     End Sub
     Private Sub Button35_Click(sender As System.Object, e As System.EventArgs) Handles Button35.Click
         '*** Betriebsartvarianten für Gleis 4
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 0
-        TextBox5.Visible = 0
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
-
         _Betriebsart1_0Var = 0
         _Betriebsart2_0Var = 0
         _Betriebsart3_0Var = 0
@@ -43157,34 +43849,29 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 56, _Betriebsart0_5Var)
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
-        TextBox2.Text = "Zug4"
-
         If _Betriebsart0_4Var = 0 Then
             _Betriebsart0_4Var = 1
             Button35.Text = "V1"
-            TextBox3.Text = "Zug4   fährt über Gleis 4 und den inneren Kreis
-            (wie die Züge von Gleis 1 und 2)"
             _Route_Gleis4 = 2
             _daten.write_to_table(AutomatikParameterTableName, 6, _Route_Gleis4)
             ARoute_Lok4 = _Route_Gleis4
+            PicturesVisible(0)
             ButtonsVisible(999)
-        ElseIf _Betriebsart0_4Var = 1 Then
-            _Betriebsart0_4Var = 2
-            Button35.Text = "V2"
-            TextBox2.Text = "Zug4   fährt über Gleis 3 und den inneren Kreis
-            (wie die Züge von Gleis 1 und 2)"
-            _Route_Gleis4 = 2
-            _daten.write_to_table(AutomatikParameterTableName, 6, _Route_Gleis4)
-            ARoute_Lok4 = _Route_Gleis4
-            ButtonsVisible(999)
+            'ElseIf _Betriebsart0_4Var = 1 Then
+            '    _Betriebsart0_4Var = 2
+            '    Button35.Text = "V2"
+            '    _Route_Gleis4 = 2
+            '    _daten.write_to_table(AutomatikParameterTableName, 6, _Route_Gleis4)
+            '    ARoute_Lok4 = _Route_Gleis4
+            '    PicturesVisible(0)
+            '    ButtonsVisible(999)
         Else
             _Betriebsart0_4Var = 0
             Button35.Text = "V0"
-            TextBox2.Text = "Zug4   fährt über Gleis 4 und den äußeren Kreis
-            (Normalbetrieb)"
             _Route_Gleis4 = 1
             _daten.write_to_table(AutomatikParameterTableName, 6, _Route_Gleis4)
             ARoute_Lok4 = _Route_Gleis4
+            PicturesVisible(0)
             ButtonsVisible(999)
         End If
         _daten.write_to_table(AutomatikParameterTableName, 55, _Betriebsart0_4Var)
@@ -43193,13 +43880,13 @@ Public Class Automatikprogramme
     End Sub
     Private Sub Button38_Click(sender As System.Object, e As System.EventArgs) Handles Button38.Click
         '*** Betriebsartvarianten für Gleise 3 und 4
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 1
-        TextBox5.Visible = 1
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
+        'TextBox2.Visible = 1
+        'TextBox3.Visible = 1
+        'TextBox4.Visible = 1
+        'TextBox5.Visible = 1
+        'TextBox6.Visible = 0
+        'TextBox7.Visible = 0
+        'PictureBox1.Visible = 0
 
         _Betriebsart1_0Var = 0
         _Betriebsart2_0Var = 0
@@ -43214,13 +43901,13 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 55, _Betriebsart0_4Var)
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
-        TextBox2.Text = "Zug3,Zug4"
+        'TextBox2.Text = "Zug3,Zug4"
 
         If _Betriebsart0_5Var = 0 Then
             _Betriebsart0_5Var = 1
             Button38.Text = "V1"
-            TextBox3.Text = "Zug3 und Zug 4   fahren hntereinander über Gleis 3 und den inneren Kreis
-            (wie die Züge von Gleis 1 und 2)"
+            'TextBox3.Text = "Zug3 und Zug 4   fahren hntereinander über Gleis 3 und den inneren Kreis
+            '(wie die Züge von Gleis 1 und 2)"
             _Route_Gleis3 = 2
             _daten.write_to_table(AutomatikParameterTableName, 5, _Route_Gleis3)
             ARoute_Lok3 = _Route_Gleis3
@@ -43245,12 +43932,12 @@ Public Class Automatikprogramme
             Button93.BackColor = Drawing.Color.LightGreen
             Button94.Text = "Wechsel > 3"
             Button94.BackColor = Drawing.Color.LightYellow
-
+            PicturesVisible(0)
             ButtonsVisible(999)
         Else
             _Betriebsart0_5Var = 0
             Button38.Text = "V0"
-            TextBox3.Text = "Zug3 und Zug 4   fahren im Standardbetrieb"
+            'TextBox3.Text = "Zug3 und Zug 4   fahren im Standardbetrieb"
 
             _SBhf_Gleis1 = _daten.read_from_table(AutomatikParameterTableName, 22)
             _SBhf_Gleis2 = _daten.read_from_table(AutomatikParameterTableName, 23)
@@ -43266,7 +43953,7 @@ Public Class Automatikprogramme
             Talstrecke_Gleis2 = _daten.read_from_table(AutomatikParameterTableName, 40)
             Talstrecke_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 41)
             Talstrecke_Gleis4 = _daten.read_from_table(AutomatikParameterTableName, 42)
-
+            PicturesVisible(0)
             ButtonsVisible(999)
         End If
         _daten.write_to_table(AutomatikParameterTableName, 56, _Betriebsart0_5Var)
@@ -43275,13 +43962,13 @@ Public Class Automatikprogramme
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         '*** Betriebsartvarianten für Gleise 1,2,3,4
-        TextBox2.Visible = 1
-        TextBox3.Visible = 1
-        TextBox4.Visible = 1
-        TextBox5.Visible = 1
-        TextBox6.Visible = 0
-        TextBox7.Visible = 0
-        PictureBox1.Visible = 0
+        'TextBox2.Visible = 1
+        'TextBox3.Visible = 1
+        'TextBox4.Visible = 1
+        'TextBox5.Visible = 1
+        'TextBox6.Visible = 0
+        'TextBox7.Visible = 0
+        'PictureBox1.Visible = 0
 
         _Betriebsart1_0Var = 0
         _daten.write_to_table(AutomatikParameterTableName, 57, _Betriebsart1_0Var)
@@ -43297,12 +43984,10 @@ Public Class Automatikprogramme
         _daten.write_to_table(AutomatikParameterTableName, 56, _Betriebsart0_5Var)
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
-        TextBox2.Text = "Anlage Altenstein"
-
         If _Betriebsart3_5Var = 0 Then
             _Betriebsart3_5Var = 1
             Button1.Text = "V1"
-            TextBox3.Text = "Sonderfahrt für 5 Züge"
+            'TextBox3.Text = "Sonderfahrt für 5 Züge"
             _Route_Gleis1 = 1
             _daten.write_to_table(AutomatikParameterTableName, 3, _Route_Gleis1)
             _Route_Gleis2 = 1
@@ -43340,7 +44025,7 @@ Public Class Automatikprogramme
         Else
             _Betriebsart3_5Var = 0
             Button1.Text = "V0"
-            TextBox3.Text = " Standard"
+            'TextBox3.Text = " Standard"
         End If
         _daten.write_to_table(AutomatikParameterTableName, 68, _Betriebsart3_5Var)
 
@@ -43357,27 +44042,27 @@ Public Class Automatikprogramme
 
 
         If _Betriebsart3_5Var = 0 Then
-            TextBox2.Text = "Zug1 im Bahnhof:  <---"
-            TextBox3.Text = "Zug2 im Bahnhof:  <---"
-            TextBox4.Text = "Zug3 im Bahnhof:  --->"
-            TextBox5.Text = "Zug4 im Bahnhof:  --->"
-            TextBox6.Text = "kein Zug im Schattenbahnhof"
-            TextBox7.Text = ""
+            'TextBox2.Text = "Zug1 im Bahnhof:  <---"
+            'TextBox3.Text = "Zug2 im Bahnhof:  <---"
+            'TextBox4.Text = "Zug3 im Bahnhof:  --->"
+            'TextBox5.Text = "Zug4 im Bahnhof:  --->"
+            'TextBox6.Text = "kein Zug im Schattenbahnhof"
+            'TextBox7.Text = ""
             LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
             LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
             LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
             LoadImage(PictureBox5, GetEngineImagePath(_Loknummer_4A))
             NumericUpDown10.Value = _Loknummer_3A
             NumericUpDown11.Value = _Loknummer_4A
-            PictureBox6.Visible = 0
-            PictureBox7.Visible = 0
+            'PictureBox6.Visible = 0
+            'PictureBox7.Visible = 0
         Else
-            TextBox2.Text = "Zug1 im Bahnhof:  <---"
-            TextBox3.Text = "Zug2 im Bahnhof:  --->"
-            TextBox4.Text = "Zug3 im Schattenbahnhof:   <---"
-            TextBox5.Text = "Zug4 im Schattenbahnhof:   --->"
-            TextBox6.Text = "Zug5 im Bahnhof:  --->"
-            TextBox7.Text = "Zug6 im Bahnhof Titisee:   <---"
+            'TextBox2.Text = "Zug1 im Bahnhof:  <---"
+            'TextBox3.Text = "Zug2 im Bahnhof:  --->"
+            'TextBox4.Text = "Zug3 im Schattenbahnhof:   <---"
+            'TextBox5.Text = "Zug4 im Schattenbahnhof:   --->"
+            'TextBox6.Text = "Zug5 im Bahnhof:  --->"
+            'TextBox7.Text = "Zug6 im Bahnhof Titisee:   <---"
             LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
             LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
             LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
@@ -43394,10 +44079,11 @@ Public Class Automatikprogramme
             Else
                 NumericUpDown11.Value = _Loknummer_4B
             End If
-            PictureBox6.Visible = 1
-            PictureBox7.Visible = 1
+            'PictureBox6.Visible = 1
+            'PictureBox7.Visible = 1
 
         End If
+        PicturesVisible(0)
         ButtonsVisible(999)
     End Sub
     Private Sub Button36_Click(sender As Object, e As EventArgs) Handles Button36.Click
@@ -43681,7 +44367,7 @@ Public Class Automatikprogramme
             'ElseIf Betriebsart12 = 2 And Betriebsart34 = 4 Then
             'ElseIf Betriebsart12 = 2 And Betriebsart34 = 5 Then
         ElseIf Betriebsart12 = 3 And Betriebsart34 = 0 Then
-            If _Betriebsart3_0Var = 0 Or _Betriebsart3_0Var = 2 Then
+            If _Betriebsart3_0Var = 0 Or _Betriebsart3_0Var = 2 Or _Betriebsart3_0Var = 3 Then
                 If _Bhf_Gleis1 = 0 Or _Bhf_Gleis1 = 3 Or _Bhf_Gleis1 = 4 Then
                     _Bhf_Gleis1 = 1
                     Button31.Text = "Halt"
@@ -43884,7 +44570,7 @@ Public Class Automatikprogramme
                 _Bhf_Gleis2 = 0
             End If
         ElseIf Betriebsart12 = 3 And Betriebsart34 = 0 Then
-            If _Betriebsart3_0Var = 0 Then
+            If _Betriebsart3_0Var = 0 Or _Betriebsart3_0Var = 3 Then
                 If _Bhf_Gleis2 = 0 Or _Bhf_Gleis2 = 3 Or _Bhf_Gleis2 = 4 Then
                     _Bhf_Gleis2 = 2
                     Button32.Text = "Halt"
@@ -44462,7 +45148,7 @@ Public Class Automatikprogramme
             'ElseIf Betriebsart12 = 2 And Betriebsart34 = 4 Then
             'ElseIf Betriebsart12 = 2 And Betriebsart34 = 5 Then
         ElseIf Betriebsart12 = 3 And Betriebsart34 = 0 Then
-            If _Betriebsart3_0Var = 0 Then
+            If _Betriebsart3_0Var = 0 Or _Betriebsart3_0Var = 3 Then
                 If _SBhf_Gleis1 = 0 Or _SBhf_Gleis1 = 3 Or _SBhf_Gleis1 = 4 Then
                     _SBhf_Gleis1 = 1
                     Button51.Text = "Halt"
@@ -44626,7 +45312,7 @@ Public Class Automatikprogramme
                 _SBhf_Gleis2 = 0
             End If
         ElseIf Betriebsart12 = 3 And Betriebsart34 = 0 Then
-            If _Betriebsart3_0Var = 0 Then
+            If _Betriebsart3_0Var = 0 Or _Betriebsart3_0Var = 3 Then
                 If _SBhf_Gleis2 = 0 Or _SBhf_Gleis2 = 3 Or _SBhf_Gleis2 = 4 Then
                     _SBhf_Gleis2 = 2
                     Button52.Text = "Halt"
@@ -46163,9 +46849,15 @@ Public Class Automatikprogramme
         Else
             _Loknummer_3B = NumericUpDown10.Value
             _daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
-
         End If
 
+        If _Vorwahl_Lok4 = 0 Then
+            _Loknummer_4A = NumericUpDown11.Value
+            _daten.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
+        Else
+            _Loknummer_4B = NumericUpDown11.Value
+            _daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
+        End If
 
         ' ***
         ' *** Betriebsart 0 - keine Automatik
@@ -46634,6 +47326,16 @@ Public Class Automatikprogramme
                     Else
                         _eb.weicheSchalten(17, Klassen.WeichenRichtung.links)
                     End If
+                ElseIf _Betriebsart3_0Var = 3 Then
+                    Zeile = 370
+                    NumericUpDown8.BackColor = Drawing.Color.LightBlue
+                    NumericUpDown9.BackColor = Drawing.Color.White
+                    NumericUpDown10.BackColor = Drawing.Color.White
+                    NumericUpDown11.BackColor = Drawing.Color.White
+                    Startzug = 1
+                    _daten.write_to_table(AutomatikParameterTableName, 43, Startzug)
+                    _eb.weicheSchalten(15, Klassen.WeichenRichtung.rechts)
+                    _eb.weicheSchalten(16, Klassen.WeichenRichtung.links)
                 Else
                     Zeile = 357
                     If Startzug = 1 Then
@@ -47654,6 +48356,19 @@ Public Class Automatikprogramme
                     _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
                     _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
                     _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
+                ElseIf _Betriebsart3_0Var = 3 Then
+                    _eb.weicheSchalten(1, Klassen.WeichenRichtung.rechts)
+                    _eb.weicheSchalten(2, Klassen.WeichenRichtung.rechts)
+                    _eb.weicheSchalten(3, Klassen.WeichenRichtung.rechts)
+                    _eb.weicheSchalten(4, Klassen.WeichenRichtung.rechts)
+                    _eb.weicheSchalten(5, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(6, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(7, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(8, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(10, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
+                    _eb.weicheSchalten(12, Klassen.WeichenRichtung.links)
                 ElseIf _Betriebsart3_0Var = 1 Then
                     Talstrecke_Gleis1 = 1
                     Button91.BackColor = Drawing.Color.LightYellow
@@ -47922,19 +48637,22 @@ Public Class Automatikprogramme
                     AutomatikParameter = 300
                 End If
                 If Betriebsart12 = 0 And Betriebsart34 = 4 Then
-                    If _Betriebsart0_4Var = 0 Then
-                        Startzug = 4
-                        Zug4(anfahren)
-                        AutomatikParameter = 400
-                    ElseIf _Betriebsart0_4Var = 1 Then
-                        Startzug = 4
-                        Zug4(anfahren)
-                        AutomatikParameter = 90
-                    Else
-                        Startzug = 4
-                        Zug4(anfahren)
-                        AutomatikParameter = 90
-                    End If
+                    Startzug = 4
+                    Zug4(anfahren)
+                    AutomatikParameter = 400
+                    'If _Betriebsart0_4Var = 0 Then
+                    '    Startzug = 4
+                    '    Zug4(anfahren)
+                    '    AutomatikParameter = 400
+                    'ElseIf _Betriebsart0_4Var = 1 Then
+                    '    Startzug = 4
+                    '    Zug4(anfahren)
+                    '    AutomatikParameter = 90
+                    'Else
+                    '    Startzug = 4
+                    '    Zug4(anfahren)
+                    '    AutomatikParameter = 90
+                    'End If
 
                 End If
                 If Betriebsart12 = 0 And Betriebsart34 = 5 Then
@@ -48050,8 +48768,16 @@ Public Class Automatikprogramme
                             Zug1(anfahren)
                             AutomatikParameter = 100
                         End If
+                    ElseIf _Betriebsart3_0Var = 3 Then
+                        If Startzug = 2 Then
+                            Zug2(anfahren)
+                            AutomatikParameter = 200
+                        Else
+                            Startzug = 1
+                            Zug1(anfahren)
+                            AutomatikParameter = 100
+                        End If
                     End If
-
                 End If
                 If Betriebsart12 = 3 And Betriebsart34 = 3 Then
                     If Startzug = 3 Then

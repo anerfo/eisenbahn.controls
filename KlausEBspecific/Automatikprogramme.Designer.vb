@@ -82,8 +82,6 @@ Partial Class Automatikprogramme
         Me.NumericUpDown4 = New System.Windows.Forms.NumericUpDown()
         Me.Button11 = New System.Windows.Forms.Button()
         Me.Button12 = New System.Windows.Forms.Button()
-        Me.Button36 = New System.Windows.Forms.Button()
-        Me.Button37 = New System.Windows.Forms.Button()
         Me.Button40 = New System.Windows.Forms.Button()
         Me.Button44 = New System.Windows.Forms.Button()
         Me.Button19 = New System.Windows.Forms.Button()
@@ -91,6 +89,10 @@ Partial Class Automatikprogramme
         Me.Button35 = New System.Windows.Forms.Button()
         Me.Button38 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button36 = New System.Windows.Forms.Button()
+        Me.Button37 = New System.Windows.Forms.Button()
+        Me.Button45 = New System.Windows.Forms.Button()
+        Me.Button46 = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Button21 = New System.Windows.Forms.Button()
         Me.Button22 = New System.Windows.Forms.Button()
@@ -155,8 +157,6 @@ Partial Class Automatikprogramme
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
         Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.Button45 = New System.Windows.Forms.Button()
-        Me.Button46 = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -876,26 +876,6 @@ Partial Class Automatikprogramme
         Me.Button12.Text = "Gleis 3/4"
         Me.Button12.UseVisualStyleBackColor = True
         '
-        'Button36
-        '
-        Me.Button36.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
-        Me.Button36.Location = New System.Drawing.Point(338, 354)
-        Me.Button36.Name = "Button36"
-        Me.Button36.Size = New System.Drawing.Size(20, 12)
-        Me.Button36.TabIndex = 130
-        Me.Button36.Text = "3"
-        Me.Button36.UseVisualStyleBackColor = True
-        '
-        'Button37
-        '
-        Me.Button37.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
-        Me.Button37.Location = New System.Drawing.Point(338, 366)
-        Me.Button37.Name = "Button37"
-        Me.Button37.Size = New System.Drawing.Size(20, 12)
-        Me.Button37.TabIndex = 131
-        Me.Button37.Text = "4"
-        Me.Button37.UseVisualStyleBackColor = True
-        '
         'Button40
         '
         Me.Button40.Location = New System.Drawing.Point(234, 279)
@@ -958,6 +938,46 @@ Partial Class Automatikprogramme
         Me.Button1.TabIndex = 129
         Me.Button1.Text = "V1"
         Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Button36
+        '
+        Me.Button36.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
+        Me.Button36.Location = New System.Drawing.Point(338, 354)
+        Me.Button36.Name = "Button36"
+        Me.Button36.Size = New System.Drawing.Size(20, 12)
+        Me.Button36.TabIndex = 130
+        Me.Button36.Text = "3"
+        Me.Button36.UseVisualStyleBackColor = True
+        '
+        'Button37
+        '
+        Me.Button37.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
+        Me.Button37.Location = New System.Drawing.Point(338, 366)
+        Me.Button37.Name = "Button37"
+        Me.Button37.Size = New System.Drawing.Size(20, 12)
+        Me.Button37.TabIndex = 131
+        Me.Button37.Text = "4"
+        Me.Button37.UseVisualStyleBackColor = True
+        '
+        'Button45
+        '
+        Me.Button45.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
+        Me.Button45.Location = New System.Drawing.Point(338, 378)
+        Me.Button45.Name = "Button45"
+        Me.Button45.Size = New System.Drawing.Size(20, 12)
+        Me.Button45.TabIndex = 140
+        Me.Button45.Text = "3"
+        Me.Button45.UseVisualStyleBackColor = True
+        '
+        'Button46
+        '
+        Me.Button46.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
+        Me.Button46.Location = New System.Drawing.Point(338, 390)
+        Me.Button46.Name = "Button46"
+        Me.Button46.Size = New System.Drawing.Size(20, 12)
+        Me.Button46.TabIndex = 141
+        Me.Button46.Text = "3"
+        Me.Button46.UseVisualStyleBackColor = True
         '
         'Label1
         '
@@ -1543,26 +1563,6 @@ Partial Class Automatikprogramme
         Me.LinkLabel2.TabIndex = 111
         Me.LinkLabel2.TabStop = True
         Me.LinkLabel2.Text = "statische Kamera"
-        '
-        'Button45
-        '
-        Me.Button45.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
-        Me.Button45.Location = New System.Drawing.Point(338, 378)
-        Me.Button45.Name = "Button45"
-        Me.Button45.Size = New System.Drawing.Size(20, 12)
-        Me.Button45.TabIndex = 140
-        Me.Button45.Text = "3"
-        Me.Button45.UseVisualStyleBackColor = True
-        '
-        'Button46
-        '
-        Me.Button46.Font = New System.Drawing.Font("Microsoft Sans Serif", 4.0!)
-        Me.Button46.Location = New System.Drawing.Point(338, 390)
-        Me.Button46.Name = "Button46"
-        Me.Button46.Size = New System.Drawing.Size(20, 12)
-        Me.Button46.TabIndex = 141
-        Me.Button46.Text = "3"
-        Me.Button46.UseVisualStyleBackColor = True
         '
         'Automatikprogramme
         '
