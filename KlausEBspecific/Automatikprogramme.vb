@@ -34830,6 +34830,8 @@ Public Class Automatikprogramme
                 Ort_Lok4 = 402
                 Timer_EinzelLok4.Interval = Warte4SB
                 Timer_EinzelLok4.Start()
+            Else
+                AutomatikParameter = 407
             End If
             'ObenLang104Lok4()
         End If
@@ -40404,19 +40406,19 @@ Public Class Automatikprogramme
                 StoryText = "0-1: Das kalte Herz "
                 Timer_Story_Auto.Interval = 12000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 0-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 0-1.mp4")
                 _StoryPointer = 2
             ElseIf _StoryPointer = 2 Then
                 StoryText = "0-2:  "
                 Timer_Story_Auto.Interval = 30000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 0-2.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 0-2.mp4")
                 _StoryPointer = 3
             ElseIf _StoryPointer = 3 Then
                 StoryText = "0-3:  "
                 Timer_Story_Auto.Interval = 186000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 0-3.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 0-3.mp4")
                 _StoryPointer = 100
 
             ElseIf _StoryPointer = 100 Then
@@ -40438,21 +40440,21 @@ Public Class Automatikprogramme
                 StoryText = "1-1:  "
                 Timer_Story_Auto.Interval = 77000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 1-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 1-1.mp4")
                 _StoryPointer = 102
 
             ElseIf _StoryPointer = 102 Then
                 StoryText = "1-2:  "
                 Timer_Story_Auto.Interval = 122000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 1-2.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 1-2.mp4")
                 _StoryPointer = 103
 
             ElseIf _StoryPointer = 103 Then
                 StoryText = "1-3:  "
                 Timer_Story_Auto.Interval = 144000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 1-3.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 1-3.mp4")
                 _StoryPointer = 200
 
             ElseIf _StoryPointer = 200 Then
@@ -40474,14 +40476,14 @@ Public Class Automatikprogramme
                 StoryText = "2-1:  "
                 Timer_Story_Auto.Interval = 47000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 2-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 2-1.mp4")
                 _StoryPointer = 202
 
             ElseIf _StoryPointer = 202 Then
                 StoryText = "2-2:  "
                 Timer_Story_Auto.Interval = 226000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 2-2 Modelleisenbahn.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 2-2 Modelleisenbahn.mp4")
                 _StoryPointer = 300
 
             ElseIf _StoryPointer = 300 Then
@@ -40504,7 +40506,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 55000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 3-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 3-1.mp4")
                 _StoryPointer = 302
 
             ElseIf _StoryPointer = 302 Then
@@ -40523,7 +40525,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 48000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 3-3.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 3-3.mp4")
                 _StoryPointer = 304
 
             ElseIf _StoryPointer = 304 Then
@@ -40531,7 +40533,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 289000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 3-4 Fast Train.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 3-4 Fast Train.mp4")
                 _StoryPointer = 400
 
             ElseIf _StoryPointer = 400 Then
@@ -40555,7 +40557,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 570000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 4-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 4-1.mp4")
                 _StoryPointer = 500
 
             ElseIf _StoryPointer = 500 Then
@@ -40578,7 +40580,7 @@ Public Class Automatikprogramme
                 StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 242000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 5-1 Geli.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 5-1 Geli.mp4")
                 _StoryPointer = 600
 
             ElseIf _StoryPointer = 600 Then
@@ -40601,7 +40603,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 207000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 6-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 6-1.mp4")
                 _StoryPointer = 602
 
             ElseIf _StoryPointer = 602 Then
@@ -40609,7 +40611,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 276000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 6-2 Downtown Train.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 6-2 Downtown Train.mp4")
                 _StoryPointer = 603
 
             ElseIf _StoryPointer = 603 Then
@@ -40617,7 +40619,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 222000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 6-3 für immer jung.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 6-3 für immer jung.mp4")
                 _StoryPointer = 604
 
             ElseIf _StoryPointer = 604 Then
@@ -40625,7 +40627,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 32000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 6-4.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 6-4.mp4")
                 _StoryPointer = 700
 
             ElseIf _StoryPointer = 700 Then
@@ -40647,14 +40649,14 @@ Public Class Automatikprogramme
                 StoryText = "7-1:  "
                 Timer_Story_Auto.Interval = 418000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 7-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 7-1.mp4")
                 _StoryPointer = 702
             ElseIf _StoryPointer = 702 Then
                 StoryText = "7-2:  "
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 279000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 7-2.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 7-2 The tell tale heart.mp4")
                 _StoryPointer = 800
 
             ElseIf _StoryPointer = 800 Then
@@ -40677,7 +40679,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 123000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 8-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 8-1.mp4")
                 _StoryPointer = 802
 
             ElseIf _StoryPointer = 802 Then
@@ -40685,7 +40687,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 413000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 8-2 blank & jones & mark reeder ft. robert smith - a forest (ma).mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 8-2 blank & jones & mark reeder ft. robert smith - a forest (ma).mp4")
                 _StoryPointer = 803
 
             ElseIf _StoryPointer = 803 Then
@@ -40693,7 +40695,7 @@ Public Class Automatikprogramme
                 'StoryImage = "Kaltes Herz.jpg"
                 Timer_Story_Auto.Interval = 69000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 8-3.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 8-3.mp4")
                 _StoryPointer = 900
 
             ElseIf _StoryPointer = 900 Then
@@ -40714,13 +40716,13 @@ Public Class Automatikprogramme
                 StoryText = "9-1:  "
                 Timer_Story_Auto.Interval = 73000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 9-1.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 9-1.mp4")
                 _StoryPointer = 902
             ElseIf _StoryPointer = 902 Then
                 StoryText = "9-2:  "
                 Timer_Story_Auto.Interval = 256000
                 _kalteHerz.StopVideo()
-                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\\Kapitel 9-2 Midnight Train.mp4")
+                _kalteHerz.StartVideo("H:\\2. Dokumentation_EB\10. Texte für Sprachgenerator\Kaltes Herz\\Kapitel 9-2 Midnight Train.mp4")
                 _StoryPointer = 903
             ElseIf _StoryPointer = 903 Then
                 StoryText = "9-3:    E N D E  "
@@ -44121,8 +44123,8 @@ Public Class Automatikprogramme
         End If
         _Weichen_in_Startposition = False
         _Signale_in_Startposition = False
-        'Button45.BackColor = Drawing.Color.LightGreen
-        'Button46.BackColor = Drawing.Color.LightYellow
+        Button45.BackColor = Drawing.Color.LightGreen
+        Button46.BackColor = Drawing.Color.LightYellow
     End Sub
     Private Sub Button46_Click(sender As Object, e As EventArgs) Handles Button46.Click
         If _Vorwahl_Lok4 = 0 Then
@@ -44135,8 +44137,8 @@ Public Class Automatikprogramme
         End If
         _Weichen_in_Startposition = False
         _Signale_in_Startposition = False
-        'Button46.BackColor = Drawing.Color.LightGreen
-        'Button45.BackColor = Drawing.Color.LightYellow
+        Button46.BackColor = Drawing.Color.LightGreen
+        Button45.BackColor = Drawing.Color.LightYellow
     End Sub
 
     ' *** Zugtyp
@@ -46859,6 +46861,8 @@ Public Class Automatikprogramme
             _daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
         End If
 
+        _eb.weicheSchalten(31, Klassen.WeichenRichtung.rechts)
+
         ' ***
         ' *** Betriebsart 0 - keine Automatik
         ' ***
@@ -47328,11 +47332,18 @@ Public Class Automatikprogramme
                     End If
                 ElseIf _Betriebsart3_0Var = 3 Then
                     Zeile = 370
-                    NumericUpDown8.BackColor = Drawing.Color.LightBlue
-                    NumericUpDown9.BackColor = Drawing.Color.White
-                    NumericUpDown10.BackColor = Drawing.Color.White
-                    NumericUpDown11.BackColor = Drawing.Color.White
-                    Startzug = 1
+                    If Startzug = 2 Then
+                        NumericUpDown8.BackColor = Drawing.Color.White
+                        NumericUpDown9.BackColor = Drawing.Color.LightBlue
+                        NumericUpDown10.BackColor = Drawing.Color.White
+                        NumericUpDown11.BackColor = Drawing.Color.White
+                    Else
+                        NumericUpDown8.BackColor = Drawing.Color.LightBlue
+                        NumericUpDown9.BackColor = Drawing.Color.White
+                        NumericUpDown10.BackColor = Drawing.Color.White
+                        NumericUpDown11.BackColor = Drawing.Color.White
+                        Startzug = 1
+                    End If
                     _daten.write_to_table(AutomatikParameterTableName, 43, Startzug)
                     _eb.weicheSchalten(15, Klassen.WeichenRichtung.rechts)
                     _eb.weicheSchalten(16, Klassen.WeichenRichtung.links)
