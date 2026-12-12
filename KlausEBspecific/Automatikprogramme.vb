@@ -2539,6 +2539,11 @@ Public Class Automatikprogramme
                         _LokStufen.EinzelLokSenden(3, 3)
                     End If
                 Else                                   ' Betriebsart 3-5 Variante 1
+
+                    ' ***
+                    ' *** Betriebsart 3-5 Variante 1
+                    ' ***
+
                     If Ort_Lok3 = 300 Then
                         Button33.BackColor = Drawing.Color.LightYellow
                         If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
@@ -2559,7 +2564,7 @@ Public Class Automatikprogramme
                         Zug3(anfahren)
                         AutomatikParameter = 305
                     End If
-                    If Ort_Lok3 = 302 Then             ' *** Zug 3 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart 3-5 Var1)
+                    If Ort_Lok3 = 302 Then             ' *** Zug 3b steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart 3-5 Var1)
                         Button53.BackColor = Drawing.Color.LightYellow
                         If _Zugwechsel = 14 Then
                             _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
@@ -2583,16 +2588,59 @@ Public Class Automatikprogramme
                         End If
                         _eb.weicheSchalten(11, Klassen.WeichenRichtung.links)
                         AutomatikParameter = 302
-                        _LokStufen.EinzelLokSenden(3, 3)
+                        '_LokStufen.EinzelLokSenden(3, 3)
+                        _Vorwahl_Lok3 = 1
+                        NumericUpDown10.Value = _daten.read_from_table(AutomatikParameterTableName, 70)
+                        _Bhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 72)
+                        _Bhf2_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 75)
+                        _SBhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 73)
+                        _Berg_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 74)
+                        Diagonale_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 76)
+                        Talstrecke_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 77)
+                        If _SBhf_Gleis3 = 3 Then
+                            Button53.Text = "Halt"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 1 Then
+                            Button53.Text = "Wechsel > 1"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 2 Then
+                            Button53.Text = "Wechsel > 2"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 4 Then
+                            Button53.Text = "Wechsel > 3"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 5 Then
+                            Button53.Text = "Wechsel > 5"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 0 Then
+                            Button53.Text = "kein Halt"
+                            Button53.BackColor = Drawing.Color.LightGreen
+                        End If
+                        If _Bhf_Gleis3 = 3 Then
+                            Button33.Text = "Halt"
+                            Button33.BackColor = Drawing.Color.LightYellow
+                        Else
+                            _Bhf_Gleis3 = 0
+                            Button33.Text = "kein Halt"
+                            Button33.BackColor = Drawing.Color.LightGreen
+                        End If
+                        If _Bhf2_Gleis3 = 3 Then
+                            Button73.Text = "Halt"
+                            Button73.BackColor = Drawing.Color.LightYellow
+                        Else
+                            _Bhf2_Gleis3 = 0
+                            Button73.Text = "kein Halt"
+                            Button73.BackColor = Drawing.Color.LightGreen
+                        End If
                         _Betriebsparameter.RundenErhoehen(NumericUpDown10.Value)
-                        'Zug3(anfahren)
+                        Zug3(anfahren)
                         If _Kamera = 3 And _aktuelleKamera <> _Hinterzarten Then
                             _Webcams.SetWebcam(0, _Hinterzarten)
                             SetText(Button13, "Hinterzarten")
                             _aktuelleKamera = _Hinterzarten
                         End If
                     End If
-                    If Ort_Lok3 = 320 Then              'Zug 3 steht im Schattenbahnhof links (Außenkreis) (Betriebsart 3-5 Var1)
+                    If Ort_Lok3 = 320 Then              'Zug 3a steht im Schattenbahnhof links (Außenkreis) (Betriebsart 3-5 Var1)
                         Button53.BackColor = Drawing.Color.LightYellow
                         If _Zugwechsel = 13 Then
                             _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
@@ -2614,9 +2662,52 @@ Public Class Automatikprogramme
                         End If
                         _eb.weicheSchalten(9, Klassen.WeichenRichtung.links)
                         AutomatikParameter = 320
-                        _LokStufen.EinzelLokSenden(3, 3)
+                        '_LokStufen.EinzelLokSenden(3, 3)
+                        _Vorwahl_Lok3 = 0
+                        NumericUpDown10.Value = _daten.read_from_table(AutomatikParameterTableName, 69)
+                        _Bhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 9)
+                        _Bhf2_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 32)
+                        _SBhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 24)
+                        _Berg_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 28)
+                        Diagonale_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 37)
+                        Talstrecke_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 41)
+                        If _SBhf_Gleis3 = 3 Then
+                            Button53.Text = "Halt"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 1 Then
+                            Button53.Text = "Wechsel > 1"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 2 Then
+                            Button53.Text = "Wechsel > 2"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 4 Then
+                            Button53.Text = "Wechsel > 4"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 5 Then
+                            Button53.Text = "Wechsel > 5"
+                            Button53.BackColor = Drawing.Color.LightYellow
+                        ElseIf _SBhf_Gleis3 = 0 Then
+                            Button53.Text = "kein Halt"
+                            Button53.BackColor = Drawing.Color.LightGreen
+                        End If
+                        If _Bhf_Gleis3 = 3 Then
+                            Button33.Text = "Halt"
+                            Button33.BackColor = Drawing.Color.LightYellow
+                        Else
+                            _Bhf_Gleis3 = 0
+                            Button33.Text = "kein Halt"
+                            Button33.BackColor = Drawing.Color.LightGreen
+                        End If
+                        If _Bhf2_Gleis3 = 3 Then
+                            Button73.Text = "Halt"
+                            Button73.BackColor = Drawing.Color.LightYellow
+                        Else
+                            _Bhf2_Gleis3 = 0
+                            Button73.Text = "kein Halt"
+                            Button73.BackColor = Drawing.Color.LightGreen
+                        End If
                         _Betriebsparameter.RundenErhoehen(NumericUpDown10.Value)
-                        'Zug3(anfahren)
+                        Zug3(anfahren)
                         If _Kamera = 3 And _aktuelleKamera <> _Wiehre Then
                             _Webcams.SetWebcam(0, _Wiehre)
                             SetText(Button13, "Wiehre")
@@ -2863,7 +2954,6 @@ Public Class Automatikprogramme
                         AutomatikParameter = 405
                     End If
                     If Ort_Lok4 = 402 Then                           ' *** Zug 4 steht im Schattenbahnhof rechts (Innenkreis) (Betriebsart 3-5 Var1)
-
                         Button34.BackColor = Drawing.Color.LightYellow
                         If _Zugwechsel = 15 Then
                             _eb.weicheSchalten(14, Klassen.WeichenRichtung.rechts)
@@ -31932,16 +32022,14 @@ Public Class Automatikprogramme
     End Sub
 
     Private Sub VorwahlLok3A()
-        '_Loknummer_3B = NumericUpDown10.Value
-        '_daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
         _Loknummer_3A = _daten.read_from_table(AutomatikParameterTableName, 69)
         NumericUpDown10.Value = _Loknummer_3A
         Button36.BackColor = Drawing.Color.LightGreen
         Button37.BackColor = Drawing.Color.LightYellow
-        _Vorwahl_Lok3 = 0
-        _daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
+        '_Vorwahl_Lok3 = 0
+        '_daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
         _Bhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 9)
-        If _Bhf_Gleis3 = 4 Then
+        If _Bhf_Gleis3 = 3 Then
             Button33.Text = "Halt"
             Button33.BackColor = Drawing.Color.LightYellow
         Else
@@ -31989,7 +32077,7 @@ Public Class Automatikprogramme
         Else
             _Berg_Gleis3 = 0
         End If
-        Diagonale_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 28)
+        Diagonale_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 37)
         If Diagonale_Gleis3 = 3 Then
             Button83.Text = "Halt"
             Button83.BackColor = Drawing.Color.LightYellow
@@ -32012,16 +32100,14 @@ Public Class Automatikprogramme
         ButtonsVisible(999)
     End Sub
     Private Sub VorwahlLok3B()
-        '_Loknummer_3A = NumericUpDown10.Value
-        '_daten.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
         _Loknummer_3B = _daten.read_from_table(AutomatikParameterTableName, 70)
         NumericUpDown10.Value = _Loknummer_3B
         Button37.BackColor = Drawing.Color.LightGreen
         Button36.BackColor = Drawing.Color.LightYellow
-        _Vorwahl_Lok3 = 1
-        _daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
+        '_Vorwahl_Lok3 = 1
+        '_daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
         _Bhf_Gleis3 = _daten.read_from_table(AutomatikParameterTableName, 72)
-        If _Bhf_Gleis3 = 4 Then
+        If _Bhf_Gleis3 = 3 Then
             Button33.Text = "Halt"
             Button33.BackColor = Drawing.Color.LightYellow
         Else
@@ -38135,7 +38221,6 @@ Public Class Automatikprogramme
         ' *** Kommentar allgemein                : kein
         ' ***
         ' ***
-
         ' ***
         ' *** Bahnhofsausfahrt Zug auf Gleis 1 ***************************************************************
         ' ***
@@ -38306,10 +38391,10 @@ Public Class Automatikprogramme
         ' ***
         ' *** Zug 3 Anfahren
         ' ***
-        If _Vorwahl_Lok3 = 0 Then           '*** Vorwahl Lok3 = 0
+        If _Vorwahl_Lok3 = 0 Then           '*** Für Zug 3A Vorwahl Lok3 = 0
 
             ' ***
-            ' *** Zug 3-1 Anfahren *********************************************************************************
+            ' *** Zug 3a Anfahren *********************************************************************************
             ' ***
 
             BahnhofsausfahrtLok3(Kontakt)
@@ -38325,6 +38410,7 @@ Public Class Automatikprogramme
                 End If
                 If _Bhf2_Gleis3 = 0 Then        ' *** kein Halt
                     _LokStufen.EinzelLokSenden(3, 3)
+                    _eb.weicheSchalten(27, Klassen.WeichenRichtung.links)
                     _StopZug3 = 0
                     AutomatikParameter = 305
                 ElseIf _Bhf2_Gleis3 = 3 Then    ' *** Halt
@@ -38402,9 +38488,9 @@ Public Class Automatikprogramme
                     _LokStufen.EinzelLokSenden(3, 0)
                     _eb.weicheSchalten(9, Klassen.WeichenRichtung.rechts)
                     _eb.weicheSchalten(27, Klassen.WeichenRichtung.rechts)
-                    VorwahlLok3B()
-                    Ort_Lok3 = 302
+                    'VorwahlLok3B()
                     Button53.BackColor = Drawing.Color.Red
+                    Ort_Lok3 = 302
                     Timer_EinzelLok3.Interval = NumericUpDown4.Value * 1000
                     Timer_EinzelLok3.Start()
                 ElseIf _SBhf_Gleis3a = 5 Then   ' *** Wechsel > 5 (Betriebsart 3_5 Variante1
@@ -38421,7 +38507,7 @@ Public Class Automatikprogramme
             End If
 
             ' ***
-            ' *** Zug 3-1 Ankunft im Bahnhof
+            ' *** Zug 3a Ankunft im Bahnhof
             ' ***
             If Kontakt.Modul = 1 And Kontakt.Adresse = 7 And Kontakt.status = True And AutomatikParameter = 320 Then
                 Ort_Lok3 = 300
@@ -38467,7 +38553,7 @@ Public Class Automatikprogramme
 
         Else                    '*** Vorwahl Lok3 = 1
             ' ***
-            ' *** Zug 3-2 Anfahren ********************************************************************************
+            ' *** Zug 3b Anfahren ********************************************************************************
             ' ***
             ' ***
             ' *** Bahnhofsausfahrt Zug im Schattenbahnhof
@@ -38501,7 +38587,7 @@ Public Class Automatikprogramme
                     _Zugwechsel = 43
                     _LokStufen.EinzelLokSenden(3, 0)
                     _eb.weicheSchalten(11, Klassen.WeichenRichtung.rechts)
-                    VorwahlLok3A()
+                    'VorwahlLok3A()
                     Button53.BackColor = Drawing.Color.Red
                     Ort_Lok3 = 320
                     Timer_EinzelLok3.Interval = Warte3SB
@@ -41118,12 +41204,12 @@ Public Class Automatikprogramme
                 'PictureBox6.Visible = 0
                 'PictureBox7.Visible = 0
             Else
-                TextBox2.Text = "Zug1 im Bahnhof:  <---"
-                TextBox3.Text = "Zug2 im Bahnhof:  --->"
-                TextBox4.Text = "Zug3 im Schattenbahnhof:   <---"
-                TextBox5.Text = "Zug4 im Schattenbahnhof:   --->"
-                TextBox6.Text = "Zug5 im Bahnhof:  --->"
-                TextBox7.Text = "Zug6 im Bahnhof Titisee:   <---"
+                TextBox2.Text = "Zug1  im Bahnhof:  <---"
+                TextBox3.Text = "Zug2  im Bahnhof:  --->"
+                TextBox4.Text = "Zug3a im Schattenbahnhof:   <---"
+                TextBox5.Text = "Zug3b im Schattenbahnhof:   --->"
+                TextBox6.Text = "Zug4a im Bahnhof:  --->"
+                TextBox7.Text = "Zug4b im Bahnhof Titisee:   <---"
                 LoadImage(PictureBox2, GetEngineImagePath(NumericUpDown8.Value))
                 LoadImage(PictureBox3, GetEngineImagePath(NumericUpDown9.Value))
                 LoadImage(PictureBox4, GetEngineImagePath(_Loknummer_3A))
@@ -44091,6 +44177,7 @@ Public Class Automatikprogramme
     Private Sub Button36_Click(sender As Object, e As EventArgs) Handles Button36.Click
         If _Vorwahl_Lok3 = 1 Then
             _Vorwahl_Lok3 = 0
+            _daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
             VorwahlLok3A()
         Else
             _Loknummer_3A = NumericUpDown10.Value
@@ -44103,6 +44190,7 @@ Public Class Automatikprogramme
     Private Sub Button37_Click(sender As Object, e As EventArgs) Handles Button37.Click
         If _Vorwahl_Lok3 = 0 Then
             _Vorwahl_Lok3 = 1
+            _daten.write_to_table(AutomatikParameterTableName, 71, _Vorwahl_Lok3)
             VorwahlLok3B()
         Else
             _Loknummer_3B = NumericUpDown10.Value
@@ -46845,21 +46933,21 @@ Public Class Automatikprogramme
         TextBox6.Visible = 0
         TextBox7.Visible = 0
 
-        If _Vorwahl_Lok3 = 0 Then
-            _Loknummer_3A = NumericUpDown10.Value
-            _daten.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
-        Else
-            _Loknummer_3B = NumericUpDown10.Value
-            _daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
-        End If
+        'If _Vorwahl_Lok3 = 0 Then
+        '    _Loknummer_3A = NumericUpDown10.Value
+        '    _daten.write_to_table(AutomatikParameterTableName, 69, _Loknummer_3A)
+        'Else
+        '    _Loknummer_3B = NumericUpDown10.Value
+        '    _daten.write_to_table(AutomatikParameterTableName, 70, _Loknummer_3B)
+        'End If
 
-        If _Vorwahl_Lok4 = 0 Then
-            _Loknummer_4A = NumericUpDown11.Value
-            _daten.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
-        Else
-            _Loknummer_4B = NumericUpDown11.Value
-            _daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
-        End If
+        'If _Vorwahl_Lok4 = 0 Then
+        '    _Loknummer_4A = NumericUpDown11.Value
+        '    _daten.write_to_table(AutomatikParameterTableName, 79, _Loknummer_4A)
+        'Else
+        '    _Loknummer_4B = NumericUpDown11.Value
+        '    _daten.write_to_table(AutomatikParameterTableName, 80, _Loknummer_4B)
+        'End If
 
         _eb.weicheSchalten(31, Klassen.WeichenRichtung.rechts)
 
@@ -47630,18 +47718,18 @@ Public Class Automatikprogramme
             _Weichen_in_Startposition = True
         End If
         TextBox1.Text = "Die Weichen befinden sich in Startposition für die ausgewählte Automatik. Nächster Schritt: Signale in Startposition bringen."
-        If Startzug = 1 Then
-            Zug1(999)
-        End If
-        If Startzug = 2 Then
-            Zug2(999)
-        End If
-        If Startzug = 3 Then
-            Zug3(999)
-        End If
-        If Startzug = 4 Then
-            Zug4(999)
-        End If
+        'If Startzug = 1 Then
+        '    Zug1(999)
+        'End If
+        'If Startzug = 2 Then
+        '    Zug2(999)
+        'End If
+        'If Startzug = 3 Then
+        '    Zug3(999)
+        'End If
+        'If Startzug = 4 Then
+        '    Zug4(999)
+        'End If
     End Sub
     Private Sub Button42_Click(sender As System.Object, e As System.EventArgs) Handles Button42.Click
         _LokStufen.Senden(0)
